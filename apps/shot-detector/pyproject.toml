@@ -19,4 +19,4 @@ dependencies = [
 ]
 
 [tool.setuptools]
-py-modules = ["app", "main", "shot_detector", "utils", "shot_detector_api"]
+py-modules = ["app", "main", "shot_detector", "utils", "shot_detector_api", "fixed_hoop"]

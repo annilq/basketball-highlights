@@ -1,5 +1,4 @@
 import math
-import numpy as np
 import torch
 
 def get_device():
@@ -30,8 +29,10 @@ def score(ball_pos, hoop_pos):
 
     # Create line from two points
     if len(x) > 1:
-        m, b = np.polyfit(x, y, 1)
-        predicted_x = ((hoop_pos[-1][0][1] - 0.5 * hoop_pos[-1][3]) - b) / m
+        # Interpolate x at the rim height. Vertical shots have equal x values.
+        if y[1] <= y[0]:
+            return False
+        predicted_x = x[0] + (x[1] - x[0]) * (rim_height - y[0]) / (y[1] - y[0])
         rim_x1 = hoop_pos[-1][0][0] - 0.4 * hoop_pos[-1][2]
         rim_x2 = hoop_pos[-1][0][0] + 0.4 * hoop_pos[-1][2]
 

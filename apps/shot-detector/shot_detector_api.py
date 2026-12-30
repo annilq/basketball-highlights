@@ -2,9 +2,23 @@ import math
 import os
 
 import cv2
-import numpy as np
+
+from fixed_hoop import detect_fixed
 from shot_detector import ShotDetector
 from utils import in_hoop_region
+
+
+def _open_video(path):
+    # On Windows, OpenCV/FFmpeg may only try IPv4 for localhost, while
+    # the dev server listens on IPv6. Avoid an unintended MSMF fallback
+    # with different edit-list handling for losslessly trimmed MP4 files.
+    if isinstance(path, str) and path.startswith("http://localhost:"):
+        for host in ("[::1]", "127.0.0.1"):
+            cap = cv2.VideoCapture(path.replace("localhost", host, 1), cv2.CAP_FFMPEG)
+            if cap.isOpened():
+                return cap
+            cap.release()
+    return cv2.VideoCapture(path)
 
 
 class ShotDetectorAPI(ShotDetector):
@@ -14,11 +28,30 @@ class ShotDetectorAPI(ShotDetector):
         super().__init__(model_path=model_path, video_path="")
 
     def detect_shots(self, video_path):
-        cap = cv2.VideoCapture(video_path)
+        cap = _open_video(video_path)
+        try:
+            if not cap.isOpened():
+                raise ValueError("Could not open video file")
+            result = detect_fixed(cap, self.model, self.device)
+            if result is not None:
+                return result
+        finally:
+            cap.release()
+        # Reopen from the beginning, including the calibration frames.
+        return self._detect_with_yolo(video_path)
+
+    def _detect_with_yolo(self, video_path):
+        cap = _open_video(video_path)
 
         if not cap.isOpened():
-            raise Exception("Could not open video file")
+            raise ValueError("Could not open video file")
 
+        try:
+            return self._track_yolo(cap)
+        finally:
+            cap.release()
+
+    def _track_yolo(self, cap):
         # 重置父类的状态
         self.ball_pos = []
         self.hoop_pos = []
@@ -31,6 +64,9 @@ class ShotDetectorAPI(ShotDetector):
         self.down_frame = 0
 
         shot_events = []
+        fps = cap.get(cv2.CAP_PROP_FPS) or 30
+        max_gap = max(2, round(.3 * fps))
+        prev = None
 
         while True:
             ret, frame = cap.read()
@@ -39,7 +75,21 @@ class ShotDetectorAPI(ShotDetector):
                 # End of the video or an error occurred
                 break
 
-            results = self.model(frame, stream=True, device=self.device)
+            thumb = cv2.resize(frame, (96, 54), interpolation=cv2.INTER_AREA)
+            if prev is not None and cv2.absdiff(thumb, prev).mean() > 18:
+                self.hoop_pos.clear()
+                self.ball_pos.clear()
+                self.up = self.down = False
+            prev = thumb
+            if self.hoop_pos and self.frame_count - self.hoop_pos[-1][1] > max_gap:
+                self.hoop_pos.clear()
+                self.up = self.down = False
+            if self.ball_pos and self.frame_count - self.ball_pos[-1][1] > max_gap:
+                self.ball_pos.clear()
+                self.up = self.down = False
+            if self.up and self.frame_count - self.up_frame > fps:
+                self.up = self.down = False
+            results = self.model(frame, stream=True, device=self.device, conf=0.15, verbose=False)
 
             for r in results:
                 boxes = r.boxes
@@ -50,7 +100,7 @@ class ShotDetectorAPI(ShotDetector):
                     w, h = x2 - x1, y2 - y1
 
                     # Confidence
-                    conf = math.ceil((box.conf[0] * 100)) / 100
+                    conf = math.ceil(box.conf[0] * 100) / 100
 
                     # Class Name
                     cls = int(box.cls[0])
@@ -78,7 +128,7 @@ class ShotDetectorAPI(ShotDetector):
                 self.hoop_pos = clean_hoop_pos(self.hoop_pos)
 
             # Shot detection logic
-            if len(self.hoop_pos) > 0 and len(self.ball_pos) > 0:
+            if self.hoop_pos and self.ball_pos and self.ball_pos[-1][1] == self.frame_count:
                 from utils import detect_down, detect_up, score
 
                 # Detecting when ball is in 'up' and 'down' area
@@ -92,29 +142,20 @@ class ShotDetectorAPI(ShotDetector):
                     if self.down:
                         self.down_frame = self.frame_count
 
-                # If ball goes from 'up' area to 'down' area in that order, increase attempt and reset
-                if self.frame_count % 10 == 0:
-                    if self.up and self.down and self.up_frame < self.down_frame:
-                        self.attempts += 1
-                        self.up = False
-                        self.down = False
-
-                        # Check if it's a make
-                        is_make = score(self.ball_pos, self.hoop_pos)
-                        if is_make:
-                            self.makes += 1
-
-                        # Record shot event
-                        shot_events.append({
-                            "frame": self.frame_count,
-                            "is_make": is_make,
-                            "attempts": self.attempts,
-                            "makes": self.makes
-                        })
+                # Resolve against this trajectory, never a later 10-frame tick.
+                if self.up and self.down and self.up_frame < self.down_frame:
+                    self.up = self.down = False
+                    self.attempts += 1
+                    is_make = bool(score(self.ball_pos, self.hoop_pos))
+                    self.makes += int(is_make)
+                    shot_events.append({
+                        "frame": self.frame_count,
+                        "is_make": is_make,
+                        "attempts": self.attempts,
+                        "makes": self.makes
+                    })
 
             self.frame_count += 1
-
-        cap.release()
 
         # Calculate shooting percentage
         shooting_percentage = (
@@ -141,10 +182,10 @@ class ShotDetectorAPI(ShotDetector):
             str: Path to the generated clip
         """
         # Open the video file
-        cap = cv2.VideoCapture(video_path)
+        cap = _open_video(video_path)
 
         if not cap.isOpened():
-            raise Exception("Could not open video file")
+            raise ValueError("Could not open video file")
 
         # Get video properties
         fps = cap.get(cv2.CAP_PROP_FPS)
@@ -201,7 +242,7 @@ class ShotDetectorAPI(ShotDetector):
         made_shots = [event for event in shot_events if event["is_make"]]
 
         if not made_shots:
-            raise Exception("No made shots detected in the video")
+            raise ValueError("No made shots detected in the video")
 
         # Generate clips for each made shot
         clip_paths = []
@@ -218,7 +259,7 @@ class ShotDetectorAPI(ShotDetector):
         # Read first clip to get properties
         first_cap = cv2.VideoCapture(clip_paths[0])
         if not first_cap.isOpened():
-            raise Exception(f"Could not open clip: {clip_paths[0]}")
+            raise ValueError(f"Could not open clip: {clip_paths[0]}")
 
         fps = first_cap.get(cv2.CAP_PROP_FPS)
         width = int(first_cap.get(cv2.CAP_PROP_FRAME_WIDTH))
@@ -251,7 +292,7 @@ class ShotDetectorAPI(ShotDetector):
         for clip_path in clip_paths:
             try:
                 os.remove(clip_path)
-            except:
+            except OSError:
                 print(f"Warning: Could not delete temporary clip: {clip_path}")
 
         return output_path
