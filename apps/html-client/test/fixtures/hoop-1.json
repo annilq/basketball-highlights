@@ -1,0 +1,7 @@
+{
+  "hoop": [360, 140, 19],
+  "seed_index": 3193,
+  "reference_shape": [140, 144, 3],
+  "seed_frame_shape": [406, 720, 3],
+  "template_shape": [32, 76]
+}

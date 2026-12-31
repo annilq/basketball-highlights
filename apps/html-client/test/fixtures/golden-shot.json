@@ -1,0 +1,625 @@
+{
+  "total_attempts": 103,
+  "total_makes": 100,
+  "shooting_percentage": 97.09,
+  "shot_events": [
+    {
+      "frame": 82,
+      "is_make": true,
+      "attempts": 1,
+      "makes": 1
+    },
+    {
+      "frame": 231,
+      "is_make": true,
+      "attempts": 2,
+      "makes": 2
+    },
+    {
+      "frame": 382,
+      "is_make": true,
+      "attempts": 3,
+      "makes": 3
+    },
+    {
+      "frame": 511,
+      "is_make": true,
+      "attempts": 4,
+      "makes": 4
+    },
+    {
+      "frame": 616,
+      "is_make": true,
+      "attempts": 5,
+      "makes": 5
+    },
+    {
+      "frame": 732,
+      "is_make": true,
+      "attempts": 6,
+      "makes": 6
+    },
+    {
+      "frame": 867,
+      "is_make": true,
+      "attempts": 7,
+      "makes": 7
+    },
+    {
+      "frame": 951,
+      "is_make": true,
+      "attempts": 8,
+      "makes": 8
+    },
+    {
+      "frame": 1003,
+      "is_make": false,
+      "attempts": 9,
+      "makes": 8
+    },
+    {
+      "frame": 1049,
+      "is_make": true,
+      "attempts": 10,
+      "makes": 9
+    },
+    {
+      "frame": 1175,
+      "is_make": true,
+      "attempts": 11,
+      "makes": 10
+    },
+    {
+      "frame": 1300,
+      "is_make": true,
+      "attempts": 12,
+      "makes": 11
+    },
+    {
+      "frame": 1373,
+      "is_make": true,
+      "attempts": 13,
+      "makes": 12
+    },
+    {
+      "frame": 1479,
+      "is_make": true,
+      "attempts": 14,
+      "makes": 13
+    },
+    {
+      "frame": 1574,
+      "is_make": true,
+      "attempts": 15,
+      "makes": 14
+    },
+    {
+      "frame": 1705,
+      "is_make": true,
+      "attempts": 16,
+      "makes": 15
+    },
+    {
+      "frame": 1798,
+      "is_make": true,
+      "attempts": 17,
+      "makes": 16
+    },
+    {
+      "frame": 1903,
+      "is_make": true,
+      "attempts": 18,
+      "makes": 17
+    },
+    {
+      "frame": 1988,
+      "is_make": true,
+      "attempts": 19,
+      "makes": 18
+    },
+    {
+      "frame": 2096,
+      "is_make": true,
+      "attempts": 20,
+      "makes": 19
+    },
+    {
+      "frame": 2178,
+      "is_make": true,
+      "attempts": 21,
+      "makes": 20
+    },
+    {
+      "frame": 2254,
+      "is_make": true,
+      "attempts": 22,
+      "makes": 21
+    },
+    {
+      "frame": 2306,
+      "is_make": true,
+      "attempts": 23,
+      "makes": 22
+    },
+    {
+      "frame": 2401,
+      "is_make": true,
+      "attempts": 24,
+      "makes": 23
+    },
+    {
+      "frame": 2473,
+      "is_make": true,
+      "attempts": 25,
+      "makes": 24
+    },
+    {
+      "frame": 2599,
+      "is_make": true,
+      "attempts": 26,
+      "makes": 25
+    },
+    {
+      "frame": 2706,
+      "is_make": true,
+      "attempts": 27,
+      "makes": 26
+    },
+    {
+      "frame": 2796,
+      "is_make": true,
+      "attempts": 28,
+      "makes": 27
+    },
+    {
+      "frame": 2866,
+      "is_make": true,
+      "attempts": 29,
+      "makes": 28
+    },
+    {
+      "frame": 2979,
+      "is_make": true,
+      "attempts": 30,
+      "makes": 29
+    },
+    {
+      "frame": 3074,
+      "is_make": true,
+      "attempts": 31,
+      "makes": 30
+    },
+    {
+      "frame": 3152,
+      "is_make": true,
+      "attempts": 32,
+      "makes": 31
+    },
+    {
+      "frame": 3252,
+      "is_make": true,
+      "attempts": 33,
+      "makes": 32
+    },
+    {
+      "frame": 3333,
+      "is_make": true,
+      "attempts": 34,
+      "makes": 33
+    },
+    {
+      "frame": 3395,
+      "is_make": true,
+      "attempts": 35,
+      "makes": 34
+    },
+    {
+      "frame": 3489,
+      "is_make": true,
+      "attempts": 36,
+      "makes": 35
+    },
+    {
+      "frame": 3589,
+      "is_make": true,
+      "attempts": 37,
+      "makes": 36
+    },
+    {
+      "frame": 3725,
+      "is_make": true,
+      "attempts": 38,
+      "makes": 37
+    },
+    {
+      "frame": 3806,
+      "is_make": true,
+      "attempts": 39,
+      "makes": 38
+    },
+    {
+      "frame": 3913,
+      "is_make": true,
+      "attempts": 40,
+      "makes": 39
+    },
+    {
+      "frame": 4026,
+      "is_make": true,
+      "attempts": 41,
+      "makes": 40
+    },
+    {
+      "frame": 4152,
+      "is_make": true,
+      "attempts": 42,
+      "makes": 41
+    },
+    {
+      "frame": 4218,
+      "is_make": true,
+      "attempts": 43,
+      "makes": 42
+    },
+    {
+      "frame": 4322,
+      "is_make": true,
+      "attempts": 44,
+      "makes": 43
+    },
+    {
+      "frame": 4416,
+      "is_make": true,
+      "attempts": 45,
+      "makes": 44
+    },
+    {
+      "frame": 4498,
+      "is_make": true,
+      "attempts": 46,
+      "makes": 45
+    },
+    {
+      "frame": 4601,
+      "is_make": true,
+      "attempts": 47,
+      "makes": 46
+    },
+    {
+      "frame": 4685,
+      "is_make": true,
+      "attempts": 48,
+      "makes": 47
+    },
+    {
+      "frame": 4777,
+      "is_make": true,
+      "attempts": 49,
+      "makes": 48
+    },
+    {
+      "frame": 4839,
+      "is_make": true,
+      "attempts": 50,
+      "makes": 49
+    },
+    {
+      "frame": 4997,
+      "is_make": true,
+      "attempts": 51,
+      "makes": 50
+    },
+    {
+      "frame": 5099,
+      "is_make": true,
+      "attempts": 52,
+      "makes": 51
+    },
+    {
+      "frame": 5187,
+      "is_make": true,
+      "attempts": 53,
+      "makes": 52
+    },
+    {
+      "frame": 5276,
+      "is_make": true,
+      "attempts": 54,
+      "makes": 53
+    },
+    {
+      "frame": 5395,
+      "is_make": true,
+      "attempts": 55,
+      "makes": 54
+    },
+    {
+      "frame": 5534,
+      "is_make": true,
+      "attempts": 56,
+      "makes": 55
+    },
+    {
+      "frame": 5625,
+      "is_make": true,
+      "attempts": 57,
+      "makes": 56
+    },
+    {
+      "frame": 5705,
+      "is_make": true,
+      "attempts": 58,
+      "makes": 57
+    },
+    {
+      "frame": 5830,
+      "is_make": true,
+      "attempts": 59,
+      "makes": 58
+    },
+    {
+      "frame": 5915,
+      "is_make": true,
+      "attempts": 60,
+      "makes": 59
+    },
+    {
+      "frame": 5991,
+      "is_make": true,
+      "attempts": 61,
+      "makes": 60
+    },
+    {
+      "frame": 6071,
+      "is_make": true,
+      "attempts": 62,
+      "makes": 61
+    },
+    {
+      "frame": 6173,
+      "is_make": true,
+      "attempts": 63,
+      "makes": 62
+    },
+    {
+      "frame": 6277,
+      "is_make": true,
+      "attempts": 64,
+      "makes": 63
+    },
+    {
+      "frame": 6364,
+      "is_make": true,
+      "attempts": 65,
+      "makes": 64
+    },
+    {
+      "frame": 6482,
+      "is_make": true,
+      "attempts": 66,
+      "makes": 65
+    },
+    {
+      "frame": 6600,
+      "is_make": true,
+      "attempts": 67,
+      "makes": 66
+    },
+    {
+      "frame": 6675,
+      "is_make": true,
+      "attempts": 68,
+      "makes": 67
+    },
+    {
+      "frame": 6740,
+      "is_make": true,
+      "attempts": 69,
+      "makes": 68
+    },
+    {
+      "frame": 6812,
+      "is_make": true,
+      "attempts": 70,
+      "makes": 69
+    },
+    {
+      "frame": 6893,
+      "is_make": true,
+      "attempts": 71,
+      "makes": 70
+    },
+    {
+      "frame": 6989,
+      "is_make": true,
+      "attempts": 72,
+      "makes": 71
+    },
+    {
+      "frame": 7076,
+      "is_make": true,
+      "attempts": 73,
+      "makes": 72
+    },
+    {
+      "frame": 7185,
+      "is_make": true,
+      "attempts": 74,
+      "makes": 73
+    },
+    {
+      "frame": 7261,
+      "is_make": true,
+      "attempts": 75,
+      "makes": 74
+    },
+    {
+      "frame": 7337,
+      "is_make": true,
+      "attempts": 76,
+      "makes": 75
+    },
+    {
+      "frame": 7487,
+      "is_make": true,
+      "attempts": 77,
+      "makes": 76
+    },
+    {
+      "frame": 7593,
+      "is_make": true,
+      "attempts": 78,
+      "makes": 77
+    },
+    {
+      "frame": 7674,
+      "is_make": true,
+      "attempts": 79,
+      "makes": 78
+    },
+    {
+      "frame": 7831,
+      "is_make": true,
+      "attempts": 80,
+      "makes": 79
+    },
+    {
+      "frame": 7931,
+      "is_make": true,
+      "attempts": 81,
+      "makes": 80
+    },
+    {
+      "frame": 8028,
+      "is_make": true,
+      "attempts": 82,
+      "makes": 81
+    },
+    {
+      "frame": 8133,
+      "is_make": true,
+      "attempts": 83,
+      "makes": 82
+    },
+    {
+      "frame": 8276,
+      "is_make": true,
+      "attempts": 84,
+      "makes": 83
+    },
+    {
+      "frame": 8409,
+      "is_make": true,
+      "attempts": 85,
+      "makes": 84
+    },
+    {
+      "frame": 8497,
+      "is_make": true,
+      "attempts": 86,
+      "makes": 85
+    },
+    {
+      "frame": 8579,
+      "is_make": true,
+      "attempts": 87,
+      "makes": 86
+    },
+    {
+      "frame": 8698,
+      "is_make": true,
+      "attempts": 88,
+      "makes": 87
+    },
+    {
+      "frame": 8813,
+      "is_make": true,
+      "attempts": 89,
+      "makes": 88
+    },
+    {
+      "frame": 8904,
+      "is_make": true,
+      "attempts": 90,
+      "makes": 89
+    },
+    {
+      "frame": 8996,
+      "is_make": true,
+      "attempts": 91,
+      "makes": 90
+    },
+    {
+      "frame": 9097,
+      "is_make": true,
+      "attempts": 92,
+      "makes": 91
+    },
+    {
+      "frame": 9181,
+      "is_make": true,
+      "attempts": 93,
+      "makes": 92
+    },
+    {
+      "frame": 9328,
+      "is_make": true,
+      "attempts": 94,
+      "makes": 93
+    },
+    {
+      "frame": 9368,
+      "is_make": false,
+      "attempts": 95,
+      "makes": 93
+    },
+    {
+      "frame": 9440,
+      "is_make": true,
+      "attempts": 96,
+      "makes": 94
+    },
+    {
+      "frame": 9550,
+      "is_make": true,
+      "attempts": 97,
+      "makes": 95
+    },
+    {
+      "frame": 9618,
+      "is_make": true,
+      "attempts": 98,
+      "makes": 96
+    },
+    {
+      "frame": 9720,
+      "is_make": true,
+      "attempts": 99,
+      "makes": 97
+    },
+    {
+      "frame": 9811,
+      "is_make": true,
+      "attempts": 100,
+      "makes": 98
+    },
+    {
+      "frame": 9845,
+      "is_make": false,
+      "attempts": 101,
+      "makes": 98
+    },
+    {
+      "frame": 9920,
+      "is_make": true,
+      "attempts": 102,
+      "makes": 99
+    },
+    {
+      "frame": 10082,
+      "is_make": true,
+      "attempts": 103,
+      "makes": 100
+    }
+  ]
+}

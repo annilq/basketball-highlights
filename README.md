@@ -14,6 +14,7 @@
 | 投篮检测与命中率统计                           | 已实现，结果落库                                  | `apps/api/routers/shotDetection.ts`，`apps/shot-detector/fixed_hoop.py`                       |
 | 我的投篮与逐球详情                             | 已实现                                            | `apps/app/routes/(app)/my-shots.tsx`，`apps/app/routes/(app)/shotdetectiondetail/$shotId.tsx` |
 | 单球片段与集锦生成                             | 后端已实现，前端只触发并打印返回路径              | `apps/shot-detector/app.py`，`apps/app/lib/queries/shot-detection.ts`                         |
+| 单文件离线 HTML 客户端                         | 已实现，单文件可离线选视频、识别并导出片段/集锦   | `apps/html-client/`                                                                           |
 | 用户角色与侧边栏过滤                           | 仅按 `user.role === "admin"` 过滤菜单，路由无守卫 | `apps/app/components/layout/sidebar.tsx`                                                      |
 | 仪表盘、分析、用户、报告、设置、组织接口       | 模板占位，数据写死或 TODO                         | `apps/app/routes/(app)/`，`apps/api/routers/user.ts`，`apps/api/routers/organization.ts`      |
 
@@ -25,6 +26,7 @@
 - `apps/app/`：Vite 7 + React 19 单页应用，TanStack Router 管路由，TanStack Query 管服务端状态。
 - `apps/api/`：Hono + tRPC 接口、Better Auth 鉴权、Resend 邮件发送。
 - `apps/shot-detector/`：FastAPI + YOLOv8 + OpenCV 投篮检测服务。
+- `apps/html-client/`：独立的单文件离线 HTML 客户端，浏览器内完成检测与导出，不依赖 API、数据库或 Python 服务。
 - `db/`：Drizzle ORM 表结构、迁移和种子脚本。
 - `packages/ui/`：共享 shadcn/ui 组件；`packages/email/`：React Email 模板；`packages/typescript-config/`：共享 TS 配置。
 - `packages/core/`：空占位；`packages/ws-protocol/`：未接入的 WebSocket 示例。
@@ -86,6 +88,15 @@ uv run uvicorn app:app --port 8000
 ```
 
 其他命令见 `package.json`，包括 `bun lint`、`bun typecheck`、`bun test`、`bun app:build` 和 `bun web:build`。
+
+离线单文件客户端不需要数据库、API 或 Python 服务，构建后直接打开 HTML：
+
+```bash
+bun --cwd apps/html-client build
+open apps/html-client/dist/basketball-highlights.html
+```
+
+浏览器测试需要提供本机视频夹具目录，详见 `apps/html-client/README.md`。
 
 ## 已知缺口
 

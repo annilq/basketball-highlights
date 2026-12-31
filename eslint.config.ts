@@ -52,6 +52,21 @@ export default defineConfig(
     },
   },
 
+  // Standalone browser client: Web Worker, DOM, WebCodecs, and OpenCV.js interop.
+  {
+    files: ["apps/html-client/**/*.{ts,tsx}"],
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+        ...globals.worker,
+        ...globals.es2021,
+      },
+    },
+    rules: {
+      "@typescript-eslint/no-explicit-any": "off",
+    },
+  },
+
   // React environment (frontend apps, email templates)
   {
     ...react.configs["recommended-typescript"],

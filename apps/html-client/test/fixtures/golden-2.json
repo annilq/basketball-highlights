@@ -1,0 +1,127 @@
+{
+  "total_attempts": 20,
+  "total_makes": 11,
+  "shooting_percentage": 55.0,
+  "shot_events": [
+    {
+      "frame": 884,
+      "is_make": true,
+      "attempts": 1,
+      "makes": 1
+    },
+    {
+      "frame": 2177,
+      "is_make": false,
+      "attempts": 2,
+      "makes": 1
+    },
+    {
+      "frame": 2330,
+      "is_make": false,
+      "attempts": 3,
+      "makes": 1
+    },
+    {
+      "frame": 2494,
+      "is_make": true,
+      "attempts": 4,
+      "makes": 2
+    },
+    {
+      "frame": 3620,
+      "is_make": false,
+      "attempts": 5,
+      "makes": 2
+    },
+    {
+      "frame": 3934,
+      "is_make": false,
+      "attempts": 6,
+      "makes": 2
+    },
+    {
+      "frame": 4274,
+      "is_make": true,
+      "attempts": 7,
+      "makes": 3
+    },
+    {
+      "frame": 4599,
+      "is_make": false,
+      "attempts": 8,
+      "makes": 3
+    },
+    {
+      "frame": 5839,
+      "is_make": false,
+      "attempts": 9,
+      "makes": 3
+    },
+    {
+      "frame": 6235,
+      "is_make": true,
+      "attempts": 10,
+      "makes": 4
+    },
+    {
+      "frame": 6561,
+      "is_make": true,
+      "attempts": 11,
+      "makes": 5
+    },
+    {
+      "frame": 6855,
+      "is_make": true,
+      "attempts": 12,
+      "makes": 6
+    },
+    {
+      "frame": 7455,
+      "is_make": true,
+      "attempts": 13,
+      "makes": 7
+    },
+    {
+      "frame": 8022,
+      "is_make": true,
+      "attempts": 14,
+      "makes": 8
+    },
+    {
+      "frame": 8964,
+      "is_make": false,
+      "attempts": 15,
+      "makes": 8
+    },
+    {
+      "frame": 9288,
+      "is_make": false,
+      "attempts": 16,
+      "makes": 8
+    },
+    {
+      "frame": 9517,
+      "is_make": true,
+      "attempts": 17,
+      "makes": 9
+    },
+    {
+      "frame": 10177,
+      "is_make": true,
+      "attempts": 18,
+      "makes": 10
+    },
+    {
+      "frame": 12115,
+      "is_make": false,
+      "attempts": 19,
+      "makes": 10
+    },
+    {
+      "frame": 12177,
+      "is_make": true,
+      "attempts": 20,
+      "makes": 11
+    }
+  ]
+}

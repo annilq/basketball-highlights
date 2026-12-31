@@ -1,0 +1,151 @@
+{
+  "total_attempts": 24,
+  "total_makes": 17,
+  "shooting_percentage": 70.83,
+  "shot_events": [
+    {
+      "frame": 2677,
+      "is_make": true,
+      "attempts": 1,
+      "makes": 1
+    },
+    {
+      "frame": 2839,
+      "is_make": false,
+      "attempts": 2,
+      "makes": 1
+    },
+    {
+      "frame": 2922,
+      "is_make": true,
+      "attempts": 3,
+      "makes": 2
+    },
+    {
+      "frame": 3199,
+      "is_make": false,
+      "attempts": 4,
+      "makes": 2
+    },
+    {
+      "frame": 3657,
+      "is_make": false,
+      "attempts": 5,
+      "makes": 2
+    },
+    {
+      "frame": 4347,
+      "is_make": true,
+      "attempts": 6,
+      "makes": 3
+    },
+    {
+      "frame": 6801,
+      "is_make": true,
+      "attempts": 7,
+      "makes": 4
+    },
+    {
+      "frame": 7576,
+      "is_make": true,
+      "attempts": 8,
+      "makes": 5
+    },
+    {
+      "frame": 7837,
+      "is_make": true,
+      "attempts": 9,
+      "makes": 6
+    },
+    {
+      "frame": 8366,
+      "is_make": true,
+      "attempts": 10,
+      "makes": 7
+    },
+    {
+      "frame": 8715,
+      "is_make": true,
+      "attempts": 11,
+      "makes": 8
+    },
+    {
+      "frame": 10467,
+      "is_make": false,
+      "attempts": 12,
+      "makes": 8
+    },
+    {
+      "frame": 11691,
+      "is_make": false,
+      "attempts": 13,
+      "makes": 8
+    },
+    {
+      "frame": 11883,
+      "is_make": true,
+      "attempts": 14,
+      "makes": 9
+    },
+    {
+      "frame": 12222,
+      "is_make": true,
+      "attempts": 15,
+      "makes": 10
+    },
+    {
+      "frame": 13470,
+      "is_make": true,
+      "attempts": 16,
+      "makes": 11
+    },
+    {
+      "frame": 13876,
+      "is_make": false,
+      "attempts": 17,
+      "makes": 11
+    },
+    {
+      "frame": 14167,
+      "is_make": true,
+      "attempts": 18,
+      "makes": 12
+    },
+    {
+      "frame": 14956,
+      "is_make": true,
+      "attempts": 19,
+      "makes": 13
+    },
+    {
+      "frame": 15550,
+      "is_make": true,
+      "attempts": 20,
+      "makes": 14
+    },
+    {
+      "frame": 15749,
+      "is_make": true,
+      "attempts": 21,
+      "makes": 15
+    },
+    {
+      "frame": 16008,
+      "is_make": false,
+      "attempts": 22,
+      "makes": 15
+    },
+    {
+      "frame": 16336,
+      "is_make": true,
+      "attempts": 23,
+      "makes": 16
+    },
+    {
+      "frame": 16526,
+      "is_make": true,
+      "attempts": 24,
+      "makes": 17
+    }
+  ]
+}
