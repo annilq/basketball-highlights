@@ -98,6 +98,8 @@ open apps/html-client/dist/basketball-highlights.html
 
 浏览器测试需要提供本机视频夹具目录，详见 `apps/html-client/README.md`。
 
+单文件客户端的发布产物是 `apps/html-client/dist/basketball-highlights.html`。发布、分发、排障、回滚和授权门禁见 [部署与运营指南](apps/html-client/docs/deployment.md)。
+
 ## 已知缺口
 
 - `apps/web/worker.ts` 未把 `/my-shots`、`/shot-detection`、`/shotdetectiondetail/*` 等路径代理到主应用，生产域名下这些页面会落到营销站资源。

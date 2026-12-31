@@ -68,3 +68,7 @@ docs/.vitepress/dist
 .DS_Store
 
 **/shot_detector.egg-info
+
+# Standalone HTML client release artifact: intentionally versioned for distribution
+!apps/html-client/dist/
+!apps/html-client/dist/basketball-highlights.html

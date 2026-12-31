@@ -13,6 +13,8 @@ bun --cwd apps/html-client build
 
 Open `apps/html-client/dist/basketball-highlights.html` in desktop Chrome or Edge. The current build is about 46 MB and contains the ONNX model, OpenCV.js, ONNX Runtime Web, Worker code, and UI in one file.
 
+The built HTML is versioned in this repository and is the distribution artifact. See [Deployment and operations](docs/deployment.md) for build, verification, commit, push, release, rollout, rollback, and troubleshooting procedures.
+
 Supported input is MP4 or MOV with an H.264 video track. The detector keeps the existing product scope: distant, stationary hoops with cuts between views. The first release supports desktop Chromium browsers and keeps results in memory for the current page session.
 
 ## Behavior
