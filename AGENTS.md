@@ -65,3 +65,17 @@ uv run uvicorn app:app --port 8000
 - React uses functional components with hooks. TanStack Query owns server state. UI strings live in `apps/app/lib/i18n/translations/` for both `en` and `zh`.
 - Auth hint cookie design lives in `docs/adr/001-auth-hint-cookie.md`. Terraform stack decisions live in `docs/specs/infra-terraform.md`.
 - Before commit run `bun lint`, `bun typecheck`, `bun test`, and `bun build`. Never commit secrets.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live in the repo's GitHub Issues. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five canonical triage roles map 1:1 to the default label names. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context. See `docs/agents/domain.md`.
