@@ -72,3 +72,9 @@ docs/.vitepress/dist
 # Standalone HTML client release artifact: intentionally versioned for distribution
 !apps/html-client/dist/
 !apps/html-client/dist/basketball-highlights.html
+
+# Local large video fixtures and generated highlight outputs
+apps/shot-detector/1.mp4
+apps/shot-detector/2.mp4
+apps/shot-detector/3.mp4
+apps/shot-detector/highlights/
