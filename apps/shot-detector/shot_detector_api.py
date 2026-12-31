@@ -1,11 +1,11 @@
-import math
 import os
+from threading import Lock
 
 import cv2
+from ultralytics import YOLO
 
-from fixed_hoop import detect_fixed
-from shot_detector import ShotDetector
-from utils import in_hoop_region
+from fixed_hoop import DetectionResult, VideoDecodeError, detect_fixed
+from utils import get_device
 
 
 def _open_video(path):
@@ -21,152 +21,21 @@ def _open_video(path):
     return cv2.VideoCapture(path)
 
 
-class ShotDetectorAPI(ShotDetector):
+class ShotDetectorAPI:
     def __init__(self, model_path):
-        # 调用父类的 __init__ 方法，传入 model_path
-        # video_path 传入空字符串，因为我们会在 detect_shots 方法中动态设置
-        super().__init__(model_path=model_path, video_path="")
+        self.model = YOLO(model_path)
+        self.device = get_device()
+        self._lock = Lock()
 
-    def detect_shots(self, video_path):
+    def detect_shots(self, video_path) -> DetectionResult:
         cap = _open_video(video_path)
         try:
             if not cap.isOpened():
-                raise ValueError("Could not open video file")
-            result = detect_fixed(cap, self.model, self.device)
-            if result is not None:
-                return result
+                raise VideoDecodeError("Could not open video file")
+            with self._lock:
+                return detect_fixed(cap, self.model, self.device)
         finally:
             cap.release()
-        # Reopen from the beginning, including the calibration frames.
-        return self._detect_with_yolo(video_path)
-
-    def _detect_with_yolo(self, video_path):
-        cap = _open_video(video_path)
-
-        if not cap.isOpened():
-            raise ValueError("Could not open video file")
-
-        try:
-            return self._track_yolo(cap)
-        finally:
-            cap.release()
-
-    def _track_yolo(self, cap):
-        # 重置父类的状态
-        self.ball_pos = []
-        self.hoop_pos = []
-        self.frame_count = 0
-        self.makes = 0
-        self.attempts = 0
-        self.up = False
-        self.down = False
-        self.up_frame = 0
-        self.down_frame = 0
-
-        shot_events = []
-        fps = cap.get(cv2.CAP_PROP_FPS) or 30
-        max_gap = max(2, round(.3 * fps))
-        prev = None
-
-        while True:
-            ret, frame = cap.read()
-
-            if not ret:
-                # End of the video or an error occurred
-                break
-
-            thumb = cv2.resize(frame, (96, 54), interpolation=cv2.INTER_AREA)
-            if prev is not None and cv2.absdiff(thumb, prev).mean() > 18:
-                self.hoop_pos.clear()
-                self.ball_pos.clear()
-                self.up = self.down = False
-            prev = thumb
-            if self.hoop_pos and self.frame_count - self.hoop_pos[-1][1] > max_gap:
-                self.hoop_pos.clear()
-                self.up = self.down = False
-            if self.ball_pos and self.frame_count - self.ball_pos[-1][1] > max_gap:
-                self.ball_pos.clear()
-                self.up = self.down = False
-            if self.up and self.frame_count - self.up_frame > fps:
-                self.up = self.down = False
-            results = self.model(frame, stream=True, device=self.device, conf=0.15, verbose=False)
-
-            for r in results:
-                boxes = r.boxes
-                for box in boxes:
-                    # Bounding box
-                    x1, y1, x2, y2 = box.xyxy[0]
-                    x1, y1, x2, y2 = int(x1), int(y1), int(x2), int(y2)
-                    w, h = x2 - x1, y2 - y1
-
-                    # Confidence
-                    conf = math.ceil(box.conf[0] * 100) / 100
-
-                    # Class Name
-                    cls = int(box.cls[0])
-                    current_class = self.class_names[cls]
-
-                    center = (int(x1 + w / 2), int(y1 + h / 2))
-
-                    # Only create ball points if high confidence or near hoop
-                    if (conf > .3 or (in_hoop_region(center, self.hoop_pos) and conf > 0.15)) and current_class == "Basketball":
-                        self.ball_pos.append(
-                            (center, self.frame_count, w, h, conf))
-
-                    # Create hoop points if high confidence
-                    if conf > .5 and current_class == "Basketball Hoop":
-                        self.hoop_pos.append(
-                            (center, self.frame_count, w, h, conf))
-
-            # Clean motion data (使用父类的逻辑，但不显示)
-            if len(self.ball_pos) > 0:
-                from utils import clean_ball_pos
-                self.ball_pos = clean_ball_pos(self.ball_pos, self.frame_count)
-
-            if len(self.hoop_pos) > 1:
-                from utils import clean_hoop_pos
-                self.hoop_pos = clean_hoop_pos(self.hoop_pos)
-
-            # Shot detection logic
-            if self.hoop_pos and self.ball_pos and self.ball_pos[-1][1] == self.frame_count:
-                from utils import detect_down, detect_up, score
-
-                # Detecting when ball is in 'up' and 'down' area
-                if not self.up:
-                    self.up = detect_up(self.ball_pos, self.hoop_pos)
-                    if self.up:
-                        self.up_frame = self.frame_count
-
-                if self.up and not self.down:
-                    self.down = detect_down(self.ball_pos, self.hoop_pos)
-                    if self.down:
-                        self.down_frame = self.frame_count
-
-                # Resolve against this trajectory, never a later 10-frame tick.
-                if self.up and self.down and self.up_frame < self.down_frame:
-                    self.up = self.down = False
-                    self.attempts += 1
-                    is_make = bool(score(self.ball_pos, self.hoop_pos))
-                    self.makes += int(is_make)
-                    shot_events.append({
-                        "frame": self.frame_count,
-                        "is_make": is_make,
-                        "attempts": self.attempts,
-                        "makes": self.makes
-                    })
-
-            self.frame_count += 1
-
-        # Calculate shooting percentage
-        shooting_percentage = (
-            self.makes / self.attempts * 100) if self.attempts > 0 else 0
-
-        return {
-            "total_attempts": self.attempts,
-            "total_makes": self.makes,
-            "shooting_percentage": round(shooting_percentage, 2),
-            "shot_events": shot_events
-        }
 
     def generate_shot_clip(self, video_path, shot_frame, duration=3, output_path=None):
         """

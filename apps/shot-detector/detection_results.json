@@ -1,0 +1,41 @@
+[
+  {
+    "video": "1.mp4",
+    "total_frames": 31939,
+    "fps": 30.000009392908165,
+    "elapsed_seconds": 492.72,
+    "error": null,
+    "result": {
+      "total_attempts": 0,
+      "total_makes": 0,
+      "shooting_percentage": 0,
+      "shot_events": []
+    }
+  },
+  {
+    "video": "2.mp4",
+    "total_frames": 12382,
+    "fps": 30.000024228738678,
+    "elapsed_seconds": 202.79,
+    "error": null,
+    "result": {
+      "total_attempts": 0,
+      "total_makes": 0,
+      "shooting_percentage": 0,
+      "shot_events": []
+    }
+  },
+  {
+    "video": "3.mp4",
+    "total_frames": 16928,
+    "fps": 30.000017722127673,
+    "elapsed_seconds": 308.47,
+    "error": null,
+    "result": {
+      "total_attempts": 0,
+      "total_makes": 0,
+      "shooting_percentage": 0,
+      "shot_events": []
+    }
+  }
+]

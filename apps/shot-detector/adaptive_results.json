@@ -1,0 +1,582 @@
+{
+  "1.mp4": {
+    "hoop": [360, 140, 19],
+    "hoop_samples": [
+      [638, [360, 141, 19]],
+      [3193, [360, 140, 20]],
+      [30342, [361, 140, 19]]
+    ],
+    "frames": 31939,
+    "cuts": 5,
+    "refreshes": 0,
+    "low_quality_frames": 0,
+    "elapsed_seconds": 76.5,
+    "total_attempts": 43,
+    "total_makes": 28,
+    "shooting_percentage": 65.12,
+    "shot_events": [
+      {
+        "frame": 178,
+        "is_make": false,
+        "attempts": 1,
+        "makes": 0
+      },
+      {
+        "frame": 449,
+        "is_make": true,
+        "attempts": 2,
+        "makes": 1
+      },
+      {
+        "frame": 1598,
+        "is_make": false,
+        "attempts": 3,
+        "makes": 1
+      },
+      {
+        "frame": 1979,
+        "is_make": true,
+        "attempts": 4,
+        "makes": 2
+      },
+      {
+        "frame": 2356,
+        "is_make": true,
+        "attempts": 5,
+        "makes": 3
+      },
+      {
+        "frame": 2685,
+        "is_make": true,
+        "attempts": 6,
+        "makes": 4
+      },
+      {
+        "frame": 3283,
+        "is_make": true,
+        "attempts": 7,
+        "makes": 5
+      },
+      {
+        "frame": 4152,
+        "is_make": true,
+        "attempts": 8,
+        "makes": 6
+      },
+      {
+        "frame": 4490,
+        "is_make": false,
+        "attempts": 9,
+        "makes": 6
+      },
+      {
+        "frame": 4783,
+        "is_make": true,
+        "attempts": 10,
+        "makes": 7
+      },
+      {
+        "frame": 5084,
+        "is_make": true,
+        "attempts": 11,
+        "makes": 8
+      },
+      {
+        "frame": 6145,
+        "is_make": true,
+        "attempts": 12,
+        "makes": 9
+      },
+      {
+        "frame": 6745,
+        "is_make": true,
+        "attempts": 13,
+        "makes": 10
+      },
+      {
+        "frame": 9496,
+        "is_make": true,
+        "attempts": 14,
+        "makes": 11
+      },
+      {
+        "frame": 10216,
+        "is_make": true,
+        "attempts": 15,
+        "makes": 12
+      },
+      {
+        "frame": 10768,
+        "is_make": false,
+        "attempts": 16,
+        "makes": 12
+      },
+      {
+        "frame": 11585,
+        "is_make": false,
+        "attempts": 17,
+        "makes": 12
+      },
+      {
+        "frame": 11946,
+        "is_make": false,
+        "attempts": 18,
+        "makes": 12
+      },
+      {
+        "frame": 12241,
+        "is_make": true,
+        "attempts": 19,
+        "makes": 13
+      },
+      {
+        "frame": 12973,
+        "is_make": false,
+        "attempts": 20,
+        "makes": 13
+      },
+      {
+        "frame": 13778,
+        "is_make": true,
+        "attempts": 21,
+        "makes": 14
+      },
+      {
+        "frame": 14103,
+        "is_make": false,
+        "attempts": 22,
+        "makes": 14
+      },
+      {
+        "frame": 14723,
+        "is_make": true,
+        "attempts": 23,
+        "makes": 15
+      },
+      {
+        "frame": 15856,
+        "is_make": true,
+        "attempts": 24,
+        "makes": 16
+      },
+      {
+        "frame": 18788,
+        "is_make": true,
+        "attempts": 25,
+        "makes": 17
+      },
+      {
+        "frame": 19333,
+        "is_make": false,
+        "attempts": 26,
+        "makes": 17
+      },
+      {
+        "frame": 19643,
+        "is_make": true,
+        "attempts": 27,
+        "makes": 18
+      },
+      {
+        "frame": 19938,
+        "is_make": true,
+        "attempts": 28,
+        "makes": 19
+      },
+      {
+        "frame": 21206,
+        "is_make": true,
+        "attempts": 29,
+        "makes": 20
+      },
+      {
+        "frame": 22021,
+        "is_make": true,
+        "attempts": 30,
+        "makes": 21
+      },
+      {
+        "frame": 23037,
+        "is_make": false,
+        "attempts": 31,
+        "makes": 21
+      },
+      {
+        "frame": 23331,
+        "is_make": true,
+        "attempts": 32,
+        "makes": 22
+      },
+      {
+        "frame": 23853,
+        "is_make": true,
+        "attempts": 33,
+        "makes": 23
+      },
+      {
+        "frame": 24734,
+        "is_make": false,
+        "attempts": 34,
+        "makes": 23
+      },
+      {
+        "frame": 25370,
+        "is_make": true,
+        "attempts": 35,
+        "makes": 24
+      },
+      {
+        "frame": 25957,
+        "is_make": false,
+        "attempts": 36,
+        "makes": 24
+      },
+      {
+        "frame": 26454,
+        "is_make": false,
+        "attempts": 37,
+        "makes": 24
+      },
+      {
+        "frame": 28041,
+        "is_make": true,
+        "attempts": 38,
+        "makes": 25
+      },
+      {
+        "frame": 28772,
+        "is_make": false,
+        "attempts": 39,
+        "makes": 25
+      },
+      {
+        "frame": 30996,
+        "is_make": true,
+        "attempts": 40,
+        "makes": 26
+      },
+      {
+        "frame": 31023,
+        "is_make": false,
+        "attempts": 41,
+        "makes": 26
+      },
+      {
+        "frame": 31723,
+        "is_make": true,
+        "attempts": 42,
+        "makes": 27
+      },
+      {
+        "frame": 31932,
+        "is_make": true,
+        "attempts": 43,
+        "makes": 28
+      }
+    ]
+  },
+  "2.mp4": {
+    "hoop": [491, 189, 27],
+    "hoop_samples": [
+      [247, [491, 189, 27]],
+      [1238, [491, 189, 26]],
+      [3095, [491, 189, 26]],
+      [6191, [491, 188, 27]],
+      [9286, [491, 188, 27]],
+      [11762, [491, 189, 27]]
+    ],
+    "frames": 12382,
+    "cuts": 4,
+    "refreshes": 0,
+    "low_quality_frames": 0,
+    "elapsed_seconds": 47.3,
+    "total_attempts": 20,
+    "total_makes": 11,
+    "shooting_percentage": 55.0,
+    "shot_events": [
+      {
+        "frame": 884,
+        "is_make": true,
+        "attempts": 1,
+        "makes": 1
+      },
+      {
+        "frame": 2177,
+        "is_make": false,
+        "attempts": 2,
+        "makes": 1
+      },
+      {
+        "frame": 2330,
+        "is_make": false,
+        "attempts": 3,
+        "makes": 1
+      },
+      {
+        "frame": 2494,
+        "is_make": true,
+        "attempts": 4,
+        "makes": 2
+      },
+      {
+        "frame": 3620,
+        "is_make": false,
+        "attempts": 5,
+        "makes": 2
+      },
+      {
+        "frame": 3934,
+        "is_make": false,
+        "attempts": 6,
+        "makes": 2
+      },
+      {
+        "frame": 4274,
+        "is_make": true,
+        "attempts": 7,
+        "makes": 3
+      },
+      {
+        "frame": 4599,
+        "is_make": false,
+        "attempts": 8,
+        "makes": 3
+      },
+      {
+        "frame": 5839,
+        "is_make": false,
+        "attempts": 9,
+        "makes": 3
+      },
+      {
+        "frame": 6235,
+        "is_make": true,
+        "attempts": 10,
+        "makes": 4
+      },
+      {
+        "frame": 6561,
+        "is_make": true,
+        "attempts": 11,
+        "makes": 5
+      },
+      {
+        "frame": 6855,
+        "is_make": true,
+        "attempts": 12,
+        "makes": 6
+      },
+      {
+        "frame": 7455,
+        "is_make": true,
+        "attempts": 13,
+        "makes": 7
+      },
+      {
+        "frame": 8022,
+        "is_make": true,
+        "attempts": 14,
+        "makes": 8
+      },
+      {
+        "frame": 8964,
+        "is_make": false,
+        "attempts": 15,
+        "makes": 8
+      },
+      {
+        "frame": 9288,
+        "is_make": false,
+        "attempts": 16,
+        "makes": 8
+      },
+      {
+        "frame": 9517,
+        "is_make": true,
+        "attempts": 17,
+        "makes": 9
+      },
+      {
+        "frame": 10177,
+        "is_make": true,
+        "attempts": 18,
+        "makes": 10
+      },
+      {
+        "frame": 12115,
+        "is_make": false,
+        "attempts": 19,
+        "makes": 10
+      },
+      {
+        "frame": 12177,
+        "is_make": true,
+        "attempts": 20,
+        "makes": 11
+      }
+    ]
+  },
+  "3.mp4": {
+    "hoop": [473, 190, 25],
+    "hoop_samples": [
+      [338, [472, 199, 23]],
+      [4232, [473, 190, 25]],
+      [12696, [473, 190, 25]],
+      [16081, [473, 190, 26]]
+    ],
+    "frames": 16928,
+    "cuts": 5,
+    "refreshes": 0,
+    "low_quality_frames": 2,
+    "elapsed_seconds": 60.1,
+    "total_attempts": 24,
+    "total_makes": 17,
+    "shooting_percentage": 70.83,
+    "shot_events": [
+      {
+        "frame": 2677,
+        "is_make": true,
+        "attempts": 1,
+        "makes": 1
+      },
+      {
+        "frame": 2839,
+        "is_make": false,
+        "attempts": 2,
+        "makes": 1
+      },
+      {
+        "frame": 2922,
+        "is_make": true,
+        "attempts": 3,
+        "makes": 2
+      },
+      {
+        "frame": 3199,
+        "is_make": false,
+        "attempts": 4,
+        "makes": 2
+      },
+      {
+        "frame": 3657,
+        "is_make": false,
+        "attempts": 5,
+        "makes": 2
+      },
+      {
+        "frame": 4347,
+        "is_make": true,
+        "attempts": 6,
+        "makes": 3
+      },
+      {
+        "frame": 6801,
+        "is_make": true,
+        "attempts": 7,
+        "makes": 4
+      },
+      {
+        "frame": 7576,
+        "is_make": true,
+        "attempts": 8,
+        "makes": 5
+      },
+      {
+        "frame": 7837,
+        "is_make": true,
+        "attempts": 9,
+        "makes": 6
+      },
+      {
+        "frame": 8366,
+        "is_make": true,
+        "attempts": 10,
+        "makes": 7
+      },
+      {
+        "frame": 8715,
+        "is_make": true,
+        "attempts": 11,
+        "makes": 8
+      },
+      {
+        "frame": 10467,
+        "is_make": false,
+        "attempts": 12,
+        "makes": 8
+      },
+      {
+        "frame": 11691,
+        "is_make": false,
+        "attempts": 13,
+        "makes": 8
+      },
+      {
+        "frame": 11883,
+        "is_make": true,
+        "attempts": 14,
+        "makes": 9
+      },
+      {
+        "frame": 12222,
+        "is_make": true,
+        "attempts": 15,
+        "makes": 10
+      },
+      {
+        "frame": 13470,
+        "is_make": true,
+        "attempts": 16,
+        "makes": 11
+      },
+      {
+        "frame": 13876,
+        "is_make": false,
+        "attempts": 17,
+        "makes": 11
+      },
+      {
+        "frame": 14167,
+        "is_make": true,
+        "attempts": 18,
+        "makes": 12
+      },
+      {
+        "frame": 14956,
+        "is_make": true,
+        "attempts": 19,
+        "makes": 13
+      },
+      {
+        "frame": 15550,
+        "is_make": true,
+        "attempts": 20,
+        "makes": 14
+      },
+      {
+        "frame": 15749,
+        "is_make": true,
+        "attempts": 21,
+        "makes": 15
+      },
+      {
+        "frame": 16008,
+        "is_make": false,
+        "attempts": 22,
+        "makes": 15
+      },
+      {
+        "frame": 16336,
+        "is_make": true,
+        "attempts": 23,
+        "makes": 16
+      },
+      {
+        "frame": 16526,
+        "is_make": true,
+        "attempts": 24,
+        "makes": 17
+      }
+    ]
+  }
+}

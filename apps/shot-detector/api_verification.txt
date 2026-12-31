@@ -1,0 +1,8 @@
+GET /health 200 {'status': 'healthy', 'timestamp': '2026-01-14'}
+POST /detect-shots shot.mp4: status=200 attempts=103 makes=100 pct=97.09 events=103 elapsed=45.77s ok=True
+POST /detect-shots 1.mp4: status=200 attempts=43 makes=28 pct=65.12 events=43 elapsed=82.63s ok=True
+POST /detect-shots 2.mp4: status=200 attempts=20 makes=11 pct=55.0 events=20 elapsed=52.71s ok=True
+POST /detect-shots 3.mp4: status=200 attempts=24 makes=17 pct=70.83 events=24 elapsed=68.34s ok=True
+POST /generate-shot-clip: 200 {'clip_path': 'shot_shot_82.mp4'} ok= True
+GET /: 200 {'name': 'Basketball Shot Detection API', 'version': '1.0.0', 'endpoints': {'detect_shots': '/detect-shots', 'health': '/health'}}
+ALL_OK= True
