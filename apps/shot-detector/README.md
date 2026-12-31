@@ -1,57 +1,41 @@
-# Real-Time AI Basketball Shot Detection with YOLOv8 and OpenCV
+# shot-detector
 
-Author: [Avi Shah](https://www.linkedin.com/in/-avishah/) (2023)
+FastAPI 投篮检测服务。输入视频 URL，返回出手次数、命中次数、命中率与逐球事件，并可生成单球片段和集锦视频。整体链路见根目录 `README.md`。
 
-Score Detection Accuracy: 95% <br>
-Shot Detection Accuracy: 97% <br>
+## 运行
 
-https://github.com/avishah3/AI-Basketball-Shot-Detector-Tracker/assets/115107522/469750e1-0f3c-4b07-9fc5-5387831742f7
-
-## Introduction
-
-This project combines the power of Machine Learning and Computer Vision for the purpose of detecting and analyzing basketball shots in real-time! Built upon the latest YOLOv8 (You Only Look Once) machine learning model and the OpenCV library, the program can process video streams from various sources, such as live webcam feed or pre-recorded videos, providing a tool that can be used for an immersive playing experience and enhanced game analytics.
-
-## Language
-
-- [English](README.md)
-- [中文](README-zh.md)
-
-## Directory Structure
-
-```
-├── README.md
-├── best.pt             # Pre-trained model
-├── config.yaml         # Dataset configuration
-├── main.py             # YoloV8 training script
-├── requirements.txt
-├── shot_detector.py    # Detection algorithm
-├── utils.py            # Helper functions
-└── video_test_5.mp4    # Test Video
+```bash
+uv venv
+source .venv/bin/activate
+uv sync
+uv run uvicorn app:app --port 8000
 ```
 
-## Model Training
+模型权重为 `best.pt`，可通过环境变量 `MODEL_PATH` 覆盖。`utils.py:get_device()` 按顺序选择 cuda、mps、cpu。
 
-The training process utilizes the ultralytics YOLO implementation and a custom dataset specified in the 'config.yaml' file. The model undergoes a set number of training epochs, with the resulting weights of the best-performing model saved for subsequent usage in shot detection. Although this model worked for my usage, a different dataset or training method might work better for your specific project.
+## 接口
 
-## Algorithm
+| 方法与路径                  | 请求体                                             | 响应                                                                                                       |
+| --------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `POST /detect-shots`        | `{ "video_url": "..." }`                           | `{ total_attempts, total_makes, shooting_percentage, shot_events: [{ frame, is_make, attempts, makes }] }` |
+| `POST /generate-shot-clip`  | `{ "video_url", "shot_frame": 0, "duration": 3 }`  | `{ "clip_path" }`                                                                                          |
+| `POST /generate-highlights` | `{ "video_url", "output_path": "highlights.mp4" }` | `{ "highlights_path" }`                                                                                    |
+| `GET /health`               | 无                                                 | `{ "status": "healthy", "timestamp": ... }`                                                                |
+| `GET /`                     | 无                                                 | 服务名与端点列表                                                                                           |
 
-The core of this project is an algorithm that uses the trained YOLOv8 model to detect basketballs and hoops in each frame. It then analyzes the motion and position of the basketball relative to the hoop to determine if a shot has been made.
+`apps/api/routers/shotDetection.ts` 直接向 `http://localhost:8000` 调用前三个端点。
 
-To enhance the accuracy of the shot detection, the algorithm not only tracks the ball's position over time but also applies data-cleaning techniques to both the ball and hoop positions. The algorithm is designed to filter out inaccurate data points, remove points beyond a certain frame limit and prevent jumping from one object to another to maintain the accuracy of the detection.
+## 实现
 
-A linear regression is used to predict the ball's trajectory based on its positions. If the projected trajectory intersects with the hoop, the algorithm registers it as a successful shot.
+- `app.py`：FastAPI 入口，用 `@lru_cache` 的 `get_detector()` 单例注入 `ShotDetectorAPI`。
+- `shot_detector_api.py`：`ShotDetectorAPI` 打开视频并调用 `fixed_hoop.detect_fixed`，负责片段与集锦导出。`generate_shot_clip` 截取 `shot_frame` 之前 `duration` 秒，`generate_highlights` 先检测进球再逐段拼接。
+- `fixed_hoop.py`：YOLOv8 只在抽样帧中定位篮筐，随后用模板匹配跟踪篮筐、把 ROI 归一化到 144x140、提取 9 列颜色与运动特征，最后按镜头分段判定进球与失球。失败时抛 `HoopNotFoundError` 或 `VideoDecodeError`。
+- `shot_detector.py`、`utils.py`、`main.py`、`config.yaml`：上游 Avi Shah 的原版全图 YOLO 检测与训练代码。`shot_detector.py` 未接入 FastAPI；`utils.py` 仍提供 `get_device` 和 `score`。
 
-## How to Use This Code
+## 测试
 
-1. Clone this repository to your local machine. Install the requirements.
-2. Download the dataset specified in 'config.yaml' and adjust the paths in the configuration file to match your local setup.
-3. Follow the instructions in 'main.py' to train the model and prepare for shot detection.
-4. Run 'shot_detector.py' through your webcam or iPhone for real-time shot detection. Or input a video for shot detection analysis.
+```bash
+python -m unittest test_fixed_hoop
+```
 
-**If you don't want to train the model yourself, please use the pre-trained 'best.pt' model (skip steps 2 & 3)**
-
-Contributions to this project are welcome - submit a pull request. For issues or suggestions, open an issue in this repository.
-
-## Disclaimer
-
-The model's performance can vary based on factors such as the quality of the video feed, lighting conditions, and the clarity of the basketball and hoop in the video. Furthermore, this program will **not** work if multiple basketballs and hoops are in frame. For testing, this program had input videos that were shot outdoors from a phone camera on the ground.
+`test_fixed_hoop.py` 包含算法回归、模板边界、类型化异常和 API 契约用例。

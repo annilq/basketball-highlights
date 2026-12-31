@@ -20,8 +20,6 @@ export default defineConfig(
       "**/.react-email",
       "**/dist",
       "**/node_modules",
-      "docs/.vitepress/cache",
-      "docs/.vitepress/dist",
     ],
   },
 

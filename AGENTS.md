@@ -14,13 +14,28 @@ Keep this managed block so 'openspec update' can refresh instructions.
 
 # AGENTS.md
 
-## Project Overview
+Basketball shot detection and highlights monorepo. See `README.md` for the business inventory, data flow, and implementation status.
 
-Full-stack React application built with Bun, TypeScript 5.8, React 19, TanStack Router, Hono, tRPC, Python, FastAPI, Cloudflare Workers.
+## Commands
 
-**Monorepo:** `apps/web/`, `apps/app/`, `apps/shot-detector/`, `apps/api/`, `apps/email/`, `packages/core/`, `packages/ui/`, `db/`
+```bash
+bun install
+bun dev              # web, api, app, and shot-detector together
+bun web:dev          # Astro marketing site
+bun api:dev          # Hono + tRPC API
+bun app:dev          # React SPA
+bun lint
+bun typecheck
+bun test
+bun build            # email, web, api, app
+bun --filter @repo/db generate
+bun --filter @repo/db push
+bun --filter @repo/db migrate
+bun --filter @repo/db studio
+bun --filter @repo/db seed
+```
 
-## Essential Commands
+Python detection service.
 
 ```bash
 cd apps/shot-detector
@@ -30,119 +45,23 @@ uv sync
 uv run uvicorn app:app --port 8000
 ```
 
-```bash
-# Development
-bun dev              # Start all apps
-bun web:dev          # Marketing site
-bun api:dev          # API server
-bun app:dev          # Main app
+`apps/api/routers/shotDetection.ts` calls `http://localhost:8000` directly. Start the Python service when working on detection.
 
+## Layout
 
-# Building
-bun build            # Build all
-bun web:build        # Marketing site
-bun app:build        # Main app
-bun api:build        # API
+- `apps/web/`: Astro 5 static marketing site and Hono edge router `worker.ts`.
+- `apps/app/`: Vite + React 19 SPA with TanStack Router and TanStack Query.
+- `apps/api/`: Hono, tRPC routers, Better Auth, and Resend email delivery.
+- `apps/shot-detector/`: FastAPI service with YOLOv8 hoop localization and OpenCV feature classification.
+- `db/`: Drizzle schemas, migrations, and seeds.
+- `packages/ui/`: shared shadcn/ui components. `packages/email/`: React Email templates. `packages/typescript-config/`: shared TS configs.
+- `infra/`: Terraform for Cloudflare and optional GCP resources.
 
-# Testing
-bun test             # All tests
-bun test path/to/file.test.ts    # Single test file
-bun test --run "pattern"         # Match pattern
-bun app:test         # Test main app
-bun api:test         # Test API
+## Conventions
 
-# Lint/Typecheck
-bun lint             # Must pass before commit
-bun typecheck        # TypeScript errors
-
-# Database
-bun --filter @repo/db generate  # Migrations
-bun --filter @repo/db studio    # Drizzle Studio
-bun --filter @repo/db push      # Apply schema
-
-# UI Components
-bun ui:add component  # Add shadcn/ui
-bun ui:list           # List installed
-```
-
-## Code Style
-
-### Imports
-
-- Named imports: `import { foo } from "bar"` (tree-shaking)
-- No namespace: `import * as baz from "bar"`
-- Use `.js` extensions for ESM
-- Group: external → internal → local
-
-### Formatting
-
-- Width: 80 chars, indent: 2 spaces, semicolons: always
-- Quotes: double (`"`), single in JSX, trailing commas: always
-- Arrow parens: always, line endings: LF
-
-### TypeScript
-
-- Use type inference, explicit for exports/complex logic
-- `type` for definitions, `interface` for object shapes
-- Export Drizzle types: `export type User = typeof user.$inferSelect`
-- No `_` prefix for private vars
-
-### Naming
-
-- Functions/variables: `camelCase`, Components: `PascalCase`, Types: `PascalCase`
-- Constants: `UPPER_SNAKE_CASE`, Files: kebab-case/PascalCase
-
-### Error Handling
-
-- Backend: `HTTPException` (Hono), `TRPCError` (tRPC) with proper codes
-- Frontend: try/catch with `console.error`, user-friendly messages
-- Auth errors: use error boundaries (`apps/app/components/auth/auth-error-boundary.tsx`)
-- Never expose secrets
-
-### Comments
-
-- Brief `//` for non-obvious logic rationale
-- `@file` JSDoc only for core architectural files
-
-### React Patterns
-
-- Functional components with hooks, no class components
-- Destructure props: `function Header({ isSidebarOpen }: Props)`
-- `interface` with `ComponentProps` for extending native props
-- Props interface before component
-- Jotai for state, TanStack Query for server state
-- Follow shadcn/ui patterns
-
-### Backend Patterns
-
-- Hono middleware for cross-cutting concerns
-- FastAPI for shot detection service RESTful API
-- tRPC routers in `apps/api/routers/*.ts`
-- `protectedProcedure` for auth (defined in `lib/trpc.ts`)
-- Drizzle ORM schemas in `db/schema/*.ts`
-- Better Auth with custom adapters in `apps/api/lib/auth.ts`
-
-### File Organization
-
-- Colocate related files, barrel exports (`index.ts`)
-- Routing in `apps/app/routes/`, shared hooks in `apps/app/hooks/`
-
-## Key Libraries
-
-**Frontend:** TanStack Router, Jotai, shadcn/ui, Better Auth client
-**Backend:** Hono, tRPC, Drizzle ORM, Better Auth server
-**Testing:** Vitest, Happy DOM
-
-## Before Committing
-
-1. `bun lint` - zero warnings
-2. `bun typecheck` - no TS errors
-3. `bun test` - all passing
-4. `bun build` - build relevant apps
-5. Never commit secrets
-
-## Principles
-
-- Functional over class-based code
-- Leverage Bun/Hono patterns
-- Keep components composable and testable
+- Named imports, `.js` extensions for ESM, double quotes, semicolons, 80 char width, 2 spaces, trailing commas.
+- Use `type` for definitions and `interface` for object shapes. Export Drizzle types with `typeof table.$inferSelect`.
+- Backend errors use `HTTPException` in Hono and `TRPCError` in tRPC. Use `protectedProcedure` from `apps/api/lib/trpc.ts` for authenticated procedures.
+- React uses functional components with hooks. TanStack Query owns server state. UI strings live in `apps/app/lib/i18n/translations/` for both `en` and `zh`.
+- Auth hint cookie design lives in `docs/adr/001-auth-hint-cookie.md`. Terraform stack decisions live in `docs/specs/infra-terraform.md`.
+- Before commit run `bun lint`, `bun typecheck`, `bun test`, and `bun build`. Never commit secrets.
