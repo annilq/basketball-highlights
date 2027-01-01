@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './../routes/__root'
 import { Route as appRouteRouteImport } from './../routes/(app)/route'
 import { Route as IndexRouteImport } from './../routes/index'
-import { Route as authLoginRouteImport } from './../routes/(auth)/login'
 import { Route as appUsersRouteImport } from './../routes/(app)/users'
 import { Route as appShotDetectionRouteImport } from './../routes/(app)/shot-detection'
 import { Route as appSettingsRouteImport } from './../routes/(app)/settings'
@@ -26,11 +25,6 @@ const appRouteRoute = appRouteRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const authLoginRoute = authLoginRouteImport.update({
-  id: '/(auth)/login',
-  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const appUsersRoute = appUsersRouteImport.update({
@@ -72,7 +66,6 @@ export interface FileRoutesByFullPath {
   '/settings': typeof appSettingsRoute
   '/shot-detection': typeof appShotDetectionRoute
   '/users': typeof appUsersRoute
-  '/login': typeof authLoginRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -82,7 +75,6 @@ export interface FileRoutesByTo {
   '/settings': typeof appSettingsRoute
   '/shot-detection': typeof appShotDetectionRoute
   '/users': typeof appUsersRoute
-  '/login': typeof authLoginRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -94,7 +86,6 @@ export interface FileRoutesById {
   '/(app)/settings': typeof appSettingsRoute
   '/(app)/shot-detection': typeof appShotDetectionRoute
   '/(app)/users': typeof appUsersRoute
-  '/(auth)/login': typeof authLoginRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -106,7 +97,6 @@ export interface FileRouteTypes {
     | '/settings'
     | '/shot-detection'
     | '/users'
-    | '/login'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -116,7 +106,6 @@ export interface FileRouteTypes {
     | '/settings'
     | '/shot-detection'
     | '/users'
-    | '/login'
   id:
     | '__root__'
     | '/'
@@ -127,13 +116,11 @@ export interface FileRouteTypes {
     | '/(app)/settings'
     | '/(app)/shot-detection'
     | '/(app)/users'
-    | '/(auth)/login'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   appRouteRoute: typeof appRouteRouteWithChildren
-  authLoginRoute: typeof authLoginRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -150,13 +137,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(auth)/login': {
-      id: '/(auth)/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof authLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(app)/users': {
@@ -229,7 +209,6 @@ const appRouteRouteWithChildren = appRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   appRouteRoute: appRouteRouteWithChildren,
-  authLoginRoute: authLoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

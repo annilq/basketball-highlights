@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { protectedProcedure, router } from "../lib/trpc.js";
+import { publicProcedure, router } from "../lib/trpc.js";
 
 // Define the schema for shot event based on Python service response
 export const shotEventSchema = z.object({
@@ -33,7 +33,7 @@ export type ShotEvent = z.infer<typeof shotEventSchema>;
 const PYTHON_SERVICE_URL = "http://localhost:8000";
 
 export const shotDetectionRouter = router({
-  detectShots: protectedProcedure
+  detectShots: publicProcedure
     .input(
       z.object({
         videoUrl: z.url({ message: "videoUrl 必须是有效的 URL" }),
@@ -60,7 +60,7 @@ export const shotDetectionRouter = router({
       return detectionResultSchema.parse(await detectionResponse.json());
     }),
 
-  generateShotClip: protectedProcedure
+  generateShotClip: publicProcedure
     .input(
       z.object({
         videoUrl: z.url({ message: "videoUrl 必须是有效的 URL" }),
@@ -96,7 +96,7 @@ export const shotDetectionRouter = router({
       return clipResponse.json();
     }),
 
-  generateHighlights: protectedProcedure
+  generateHighlights: publicProcedure
     .input(
       z.object({
         videoUrl: z.url({ message: "videoUrl 必须是有效的 URL" }),

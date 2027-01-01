@@ -1,8 +1,6 @@
 import type { DatabaseSchema } from "@repo/db";
 import type { CreateHTTPContextOptions } from "@trpc/server/adapters/standalone";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
-import type { Resend } from "resend";
-import type { Auth, AuthSession, AuthUser } from "./auth.js";
 import type { Env } from "./env.js";
 
 /**
@@ -10,7 +8,7 @@ import type { Env } from "./env.js";
  *
  * @remarks
  * This context is created for each incoming request and provides access to:
- * - Request-specific data (headers, session, etc.)
+ * - Request-specific data (headers, etc.)
  * - Shared resources (database, cache)
  * - Environment configuration
  *
@@ -20,10 +18,10 @@ import type { Env } from "./env.js";
  * @example
  * ```typescript
  * // Access context in a tRPC procedure
- * export const getUser = publicProcedure
+ * export const getDetection = publicProcedure
  *   .input(z.object({ id: z.string() }))
  *   .query(async ({ ctx, input }) => {
- *     return await ctx.db.select().from(user).where(eq(user.id, input.id));
+ *     return await ctx.db.select().from(shotDetection);
  *   });
  * ```
  */
@@ -39,12 +37,6 @@ export type TRPCContext = {
 
   /** Drizzle ORM database instance (PostgreSQL via Hyperdrive direct connection) */
   dbDirect: PostgresJsDatabase<DatabaseSchema>;
-
-  /** Authenticated user session (null if not authenticated) */
-  session: AuthSession | null;
-
-  /** Authenticated user data (null if not authenticated) */
-  user: AuthUser | null;
 
   /** Request-scoped cache for storing computed values during request lifecycle */
   cache: Map<string | symbol, unknown>;
@@ -66,8 +58,7 @@ export type TRPCContext = {
  * ```typescript
  * app.get("/api/health", async (c) => {
  *   const db = c.get("db");
- *   const user = c.get("user");
- *   return c.json({ status: "ok", user: user?.email });
+ *   return c.json({ status: "ok" });
  * });
  * ```
  */
@@ -76,10 +67,6 @@ export type AppContext = {
   Variables: {
     db: PostgresJsDatabase<DatabaseSchema>;
     dbDirect: PostgresJsDatabase<DatabaseSchema>;
-    auth: Auth;
-    resend?: Resend;
-    session: AuthSession | null;
-    user: AuthUser | null;
     r2: R2Bucket;
   };
 };

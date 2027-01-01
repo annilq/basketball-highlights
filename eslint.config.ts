@@ -16,8 +16,8 @@ export default defineConfig(
     ignores: [
       ".cache",
       ".venv",
+      "**/.venv",
       "**/.astro",
-      "**/.react-email",
       "**/dist",
       "**/node_modules",
     ],
@@ -41,7 +41,6 @@ export default defineConfig(
       "**/*.config.{js,ts,mjs}",
       "**/scripts/**/*",
       "apps/api/**/*",
-      "apps/email/**/*",
       "db/**/*",
       "infra/**/*",
       "packages/core/**/*",
@@ -67,15 +66,10 @@ export default defineConfig(
     },
   },
 
-  // React environment (frontend apps, email templates)
+  // React environment (frontend apps)
   {
     ...react.configs["recommended-typescript"],
-    files: [
-      "apps/app/**/*.{ts,tsx}",
-      "apps/email/**/*.tsx",
-      "apps/web/**/*.{ts,tsx}",
-      "packages/ui/**/*.tsx",
-    ],
+    files: ["apps/app/**/*.{ts,tsx}", "packages/ui/**/*.tsx"],
     rules: {
       ...react.configs["recommended-typescript"].rules,
       "@eslint-react/dom/no-missing-iframe-sandbox": "off",
@@ -92,14 +86,6 @@ export default defineConfig(
         ...globals.browser,
         ...globals.es2021,
       },
-    },
-  },
-
-  // Email templates: add Node globals (server-side rendering)
-  {
-    files: ["apps/email/**/*.tsx"],
-    languageOptions: {
-      globals: { ...globals.node },
     },
   },
 

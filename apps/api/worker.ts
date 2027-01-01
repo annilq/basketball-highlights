@@ -9,7 +9,6 @@ import { logger } from "hono/logger";
 import { requestId } from "hono/request-id";
 import { secureHeaders } from "hono/secure-headers";
 import app from "./lib/app.js";
-import { createAuth } from "./lib/auth.js";
 import type { AppContext } from "./lib/context.js";
 import { createDb } from "./lib/db.js";
 import type { Env } from "./lib/env.js";
@@ -43,12 +42,10 @@ worker.use(logger());
 worker.use(async (c, next) => {
   const db = createDb(c.env.HYPERDRIVE_CACHED);
   const dbDirect = createDb(c.env.HYPERDRIVE_DIRECT);
-  const auth = createAuth(db, c.env);
   const r2 = c.env.R2_VIDEO_STORAGE;
 
   c.set("db", db);
   c.set("dbDirect", dbDirect);
-  c.set("auth", auth);
   c.set("r2", r2);
 
   await next();

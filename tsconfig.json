@@ -3,8 +3,6 @@
   "references": [
     { "path": "./apps/app" },
     { "path": "./apps/api" },
-    { "path": "./apps/email" },
-    { "path": "./apps/web" },
     { "path": "./db" },
     { "path": "./packages/core" },
     { "path": "./packages/ui" },
