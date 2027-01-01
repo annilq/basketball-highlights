@@ -1,17 +1,3 @@
-<!-- OPENSPEC:START -->
-
-# OpenSpec Instructions
-
-These instructions are for AI assistants working in this project.
-
-Always open `@/openspec/AGENTS.md` when the request mentions planning/proposals or introduces breaking changes.
-
-Use `@/openspec/AGENTS.md` to learn how to create and apply change proposals.
-
-Keep this managed block so 'openspec update' can refresh instructions.
-
-<!-- OPENSPEC:END -->
-
 # AGENTS.md
 
 Basketball shot detection and highlights monorepo. See `README.md` for the business inventory, data flow, and implementation status.
@@ -20,19 +6,14 @@ Basketball shot detection and highlights monorepo. See `README.md` for the busin
 
 ```bash
 bun install
-bun dev              # web, api, app, and shot-detector together
-bun web:dev          # Astro marketing site
+bun dev              # app, api, and shot-detector together
 bun api:dev          # Hono + tRPC API
 bun app:dev          # React SPA
 bun lint
 bun typecheck
 bun test
-bun build            # email, web, api, app
-bun --filter @repo/db generate
-bun --filter @repo/db push
-bun --filter @repo/db migrate
-bun --filter @repo/db studio
-bun --filter @repo/db seed
+bun run build        # api and app; plain `bun build` hits Bun's own bundler
+bun html:build       # single-file offline client
 ```
 
 Python detection service.
@@ -49,22 +30,22 @@ uv run uvicorn app:app --port 8000
 
 ## Layout
 
-- `apps/web/`: Astro 5 static marketing site and Hono edge router `worker.ts`.
-- `apps/app/`: Vite + React 19 SPA with TanStack Router and TanStack Query.
-- `apps/api/`: Hono, tRPC routers, Better Auth, and Resend email delivery.
+- `apps/app/`: Vite + React 19 SPA with TanStack Router and TanStack Query, plus the frontend Worker (`worker.ts`) that proxies `/api/*` to `apps/api`.
+- `apps/api/`: Hono and tRPC routers that forward detection and export requests to the Python service. No database, no auth, no email.
 - `apps/shot-detector/`: FastAPI service with YOLOv8 hoop localization and OpenCV feature classification.
-- `db/`: Drizzle schemas, migrations, and seeds.
-- `packages/ui/`: shared shadcn/ui components. `packages/email/`: React Email templates. `packages/typescript-config/`: shared TS configs.
+- `apps/html-client/`: single-file offline client that runs detection and export entirely in the browser.
+- `packages/ui/`: shared shadcn/ui components. `packages/typescript-config/`: shared TS configs.
 - `infra/`: Terraform for Cloudflare and optional GCP resources.
 
 ## Conventions
 
 - Named imports, `.js` extensions for ESM, double quotes, semicolons, 80 char width, 2 spaces, trailing commas.
-- Use `type` for definitions and `interface` for object shapes. Export Drizzle types with `typeof table.$inferSelect`.
-- Backend errors use `HTTPException` in Hono and `TRPCError` in tRPC. Use `protectedProcedure` from `apps/api/lib/trpc.ts` for authenticated procedures.
+- Use `type` for definitions and `interface` for object shapes.
+- Backend errors use `HTTPException` in Hono and `TRPCError` in tRPC. Every procedure uses `publicProcedure` from `apps/api/lib/trpc.ts`; there is no auth, so no `protectedProcedure`.
 - React uses functional components with hooks. TanStack Query owns server state. UI strings live in `apps/app/lib/i18n/translations/` for both `en` and `zh`.
-- Auth hint cookie design lives in `docs/adr/001-auth-hint-cookie.md`. Terraform stack decisions live in `docs/specs/infra-terraform.md`.
-- Before commit run `bun lint`, `bun typecheck`, `bun test`, and `bun build`. Never commit secrets.
+- Detection results are never persisted. The API returns the detector response and nothing else, so do not reintroduce a database to hold history.
+- Terraform stack decisions live in `docs/specs/infra-terraform.md`.
+- Before commit run `bun lint`, `bun typecheck`, `bun test`, and `bun run build`. Never commit secrets.
 
 ## Agent skills
 
