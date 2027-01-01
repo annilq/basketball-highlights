@@ -1,6 +1,4 @@
-import type { DatabaseSchema } from "@repo/db";
 import type { CreateHTTPContextOptions } from "@trpc/server/adapters/standalone";
-import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import type { Env } from "./env.js";
 
 /**
@@ -9,21 +7,11 @@ import type { Env } from "./env.js";
  * @remarks
  * This context is created for each incoming request and provides access to:
  * - Request-specific data (headers, etc.)
- * - Shared resources (database, cache)
+ * - Request-scoped cache
  * - Environment configuration
  *
  * The context is immutable within a single request but can be extended
  * by middleware functions before reaching the procedure.
- *
- * @example
- * ```typescript
- * // Access context in a tRPC procedure
- * export const getDetection = publicProcedure
- *   .input(z.object({ id: z.string() }))
- *   .query(async ({ ctx, input }) => {
- *     return await ctx.db.select().from(shotDetection);
- *   });
- * ```
  */
 export type TRPCContext = {
   /** The incoming HTTP request object */
@@ -31,12 +19,6 @@ export type TRPCContext = {
 
   /** tRPC request metadata (headers, connection info) */
   info: CreateHTTPContextOptions["info"];
-
-  /** Drizzle ORM database instance (PostgreSQL via Hyperdrive cached connection) */
-  db: PostgresJsDatabase<DatabaseSchema>;
-
-  /** Drizzle ORM database instance (PostgreSQL via Hyperdrive direct connection) */
-  dbDirect: PostgresJsDatabase<DatabaseSchema>;
 
   /** Request-scoped cache for storing computed values during request lifecycle */
   cache: Map<string | symbol, unknown>;
@@ -53,20 +35,7 @@ export type TRPCContext = {
 
 /**
  * Hono application context.
- *
- * @example
- * ```typescript
- * app.get("/api/health", async (c) => {
- *   const db = c.get("db");
- *   return c.json({ status: "ok" });
- * });
- * ```
  */
 export type AppContext = {
   Bindings: Env;
-  Variables: {
-    db: PostgresJsDatabase<DatabaseSchema>;
-    dbDirect: PostgresJsDatabase<DatabaseSchema>;
-    r2: R2Bucket;
-  };
 };

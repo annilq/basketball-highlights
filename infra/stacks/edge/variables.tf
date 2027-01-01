@@ -24,9 +24,3 @@ variable "environment" {
   type        = string
   description = "Environment name (e.g., dev, staging, prod)"
 }
-
-variable "neon_database_url" {
-  type        = string
-  description = "Neon PostgreSQL connection string"
-  sensitive   = true
-}

@@ -1,7 +1,5 @@
 /**
  * @file Cloudflare Workers entrypoint.
- *
- * Initializes database and auth context, then mounts the core Hono app.
  */
 
 import { Hono } from "hono";
@@ -9,8 +7,6 @@ import { logger } from "hono/logger";
 import { requestId } from "hono/request-id";
 import { secureHeaders } from "hono/secure-headers";
 import app from "./lib/app.js";
-import type { AppContext } from "./lib/context.js";
-import { createDb } from "./lib/db.js";
 import type { Env } from "./lib/env.js";
 import {
   errorHandler,
@@ -18,16 +14,7 @@ import {
   requestIdGenerator,
 } from "./lib/middleware.js";
 
-type CloudflareEnv = {
-  HYPERDRIVE_CACHED: Hyperdrive;
-  HYPERDRIVE_DIRECT: Hyperdrive;
-  R2_VIDEO_STORAGE: R2Bucket;
-} & Env;
-
-const worker = new Hono<{
-  Bindings: CloudflareEnv;
-  Variables: AppContext["Variables"];
-}>();
+const worker = new Hono<{ Bindings: Env }>();
 
 // Error and 404 handlers (must be on top-level app)
 worker.onError(errorHandler);
@@ -37,19 +24,6 @@ worker.notFound(notFoundHandler);
 worker.use(secureHeaders());
 worker.use(requestId({ generator: requestIdGenerator }));
 worker.use(logger());
-
-// Initialize shared context for all requests
-worker.use(async (c, next) => {
-  const db = createDb(c.env.HYPERDRIVE_CACHED);
-  const dbDirect = createDb(c.env.HYPERDRIVE_DIRECT);
-  const r2 = c.env.R2_VIDEO_STORAGE;
-
-  c.set("db", db);
-  c.set("dbDirect", dbDirect);
-  c.set("r2", r2);
-
-  await next();
-});
 
 // Mount the core API app
 worker.route("/", app);

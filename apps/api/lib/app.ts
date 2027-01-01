@@ -107,26 +107,13 @@ app.use("/api/trpc/*", (c) => {
     req: c.req.raw,
     router: appRouter,
     endpoint: "/api/trpc",
-    async createContext({ req, resHeaders, info }) {
-      const db = c.get("db");
-      const dbDirect = c.get("dbDirect");
-
-      if (!db) {
-        throw new Error("Database not available in context");
-      }
-
-      if (!dbDirect) {
-        throw new Error("Direct database not available in context");
-      }
-
+    createContext({ req, resHeaders, info }) {
       return {
         req,
         res: c.res,
         resHeaders,
         info,
         env: c.env,
-        db,
-        dbDirect,
         cache: new Map(),
       };
     },

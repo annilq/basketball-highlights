@@ -10,7 +10,6 @@ export const envSchema = z.object({
   ENVIRONMENT: z.enum(["production", "staging", "preview", "development"]),
   APP_NAME: z.string().default("Example"),
   APP_ORIGIN: z.url(),
-  DATABASE_URL: z.url(),
   OPENAI_API_KEY: z.string(),
 });
 

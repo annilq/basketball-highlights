@@ -24,8 +24,3 @@ variable "project_slug" {
 variable "environment" {
   type = string
 }
-
-variable "neon_database_url" {
-  type      = string
-  sensitive = true
-}

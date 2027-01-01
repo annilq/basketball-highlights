@@ -16,7 +16,7 @@ Terraform configuration for deploying to Cloudflare (edge) or GCP (hybrid).
 | Most SaaS apps            | Need GCP services (Vertex AI, etc) |
 | Fastest cold starts       | Require Cloud Run containers       |
 | Minimal cost              | Need Cloud SQL (managed Postgres)  |
-| Neon for database         | Already on GCP                     |
+| Stateless services        | Already on GCP                     |
 
 ## Structure
 
@@ -25,10 +25,9 @@ infra/
   modules/         # Atomic resources (no credentials)
     cloudflare/
       worker/      # Worker resource (Beta API) - created without code
-      hyperdrive/  # Database connection pooling
       dns/         # Proxied DNS records
   stacks/          # Composable architectures
-    edge/          # Workers + Hyperdrive + DNS (routes via Wrangler)
+    edge/          # Workers + DNS (routes via Wrangler)
     hybrid/        # Cloud Run + Cloud SQL + GCS (+ optional CF DNS)
   envs/            # Terraform roots (providers + backend + state)
     dev/edge/
@@ -45,20 +44,16 @@ infra/
 cp infra/envs/dev/edge/terraform.tfvars.example infra/envs/dev/edge/terraform.tfvars
 # Edit terraform.tfvars with your values
 
-# 1. Provision infrastructure (workers, hyperdrive, DNS)
+# 1. Provision infrastructure (workers, DNS)
 terraform -chdir=infra/envs/dev/edge init
 terraform -chdir=infra/envs/dev/edge apply
 
-# 2. Copy Hyperdrive ID to apps/api/wrangler.jsonc
-terraform -chdir=infra/envs/dev/edge output hyperdrive_id
-
-# 3. Deploy code + routes via Wrangler
+# 2. Deploy code + routes via Wrangler
 bun api:deploy    # or: cd apps/api && bun wrangler deploy
-bun app:deploy    # or: cd apps/app && bun wrangler deploy
-bun web:deploy    # or: cd apps/web && bun wrangler deploy (includes routes)
+bun app:deploy    # or: cd apps/app && bun wrangler deploy (includes routes)
 ```
 
-Required variables: `cloudflare_api_token`, `cloudflare_account_id`, `project_slug`, `environment`, `neon_database_url`
+Required variables: `cloudflare_api_token`, `cloudflare_account_id`, `project_slug`, `environment`
 
 Optional: `cloudflare_zone_id`, `hostname` (for custom domains)
 
@@ -66,7 +61,6 @@ Pass secrets via environment variables (recommended for CI/CD):
 
 ```bash
 export TF_VAR_cloudflare_api_token="..."
-export TF_VAR_neon_database_url="$DATABASE_URL"
 terraform -chdir=infra/envs/dev/edge apply
 ```
 
@@ -102,7 +96,6 @@ Terraform token (infrastructure):
 - Zone:DNS:Edit
 - Zone:Zone:Read
 - Account:Workers Scripts:Edit
-- Account:Cloudflare Hyperdrive:Edit
 
 Wrangler token (code + routes deployment):
 

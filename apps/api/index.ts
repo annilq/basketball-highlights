@@ -6,7 +6,6 @@
 
 // Core utilities and services
 export { getOpenAI } from "./lib/ai.js";
-export { createDb } from "./lib/db.js";
 
 // Application and router exports
 export { default as app, appRouter } from "./lib/app.js";

@@ -3,7 +3,6 @@
   "references": [
     { "path": "./apps/app" },
     { "path": "./apps/api" },
-    { "path": "./db" },
     { "path": "./packages/core" },
     { "path": "./packages/ui" },
     { "path": "./packages/ws-protocol" },

@@ -18,7 +18,7 @@ module "worker_api" {
   tags = [var.project_slug, var.environment]
 }
 
-# App Worker (SPA with static assets)
+# Frontend Worker (marketing site + SPA, static assets + /api proxy)
 module "worker_app" {
   source = "../../modules/cloudflare/worker"
 
@@ -28,26 +28,6 @@ module "worker_app" {
   subdomain_enabled     = !local.has_custom_domain
 
   tags = [var.project_slug, var.environment]
-}
-
-# Web Worker (marketing site, edge router)
-module "worker_web" {
-  source = "../../modules/cloudflare/worker"
-
-  account_id            = var.cloudflare_account_id
-  name                  = "${var.project_slug}-web${local.worker_suffix}"
-  observability_enabled = true
-  subdomain_enabled     = !local.has_custom_domain
-
-  tags = [var.project_slug, var.environment]
-}
-
-module "hyperdrive" {
-  source = "../../modules/cloudflare/hyperdrive"
-
-  account_id   = var.cloudflare_account_id
-  name         = "${var.project_slug}-${var.environment}"
-  database_url = var.neon_database_url
 }
 
 module "dns" {
