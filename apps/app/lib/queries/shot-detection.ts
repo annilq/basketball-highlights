@@ -6,41 +6,36 @@
 
 import { useMutation } from "@tanstack/react-query";
 
-export const shotDetectionQueryKey = ["shotDetection"] as const;
-
 export interface DetectShotsInput {
   videoUrl?: string;
   file?: File;
 }
 
 export interface ShotEvent {
-  id: string;
   frame: number;
   is_make: boolean;
   attempts: number;
   makes: number;
-  playerTrackId: string | null;
+  player_label?: string | null;
 }
 
-export interface ShotDetectionRecord {
-  id: string;
-  userId: string;
-  teamId: string | null;
-  videoUrl: string;
-  videoName: string;
-  attempts: number;
-  makes: number;
-  shootingPercentage: string;
-  createdAt: Date;
-  updatedAt: Date;
+export interface ShotPlayerTrack {
+  label: string;
+  first_frame: number;
+  last_frame: number;
+  observation_count: number;
 }
 
-export interface ShotDetectionDetail extends ShotDetectionRecord {
+export interface DetectionResult {
+  total_attempts: number;
+  total_makes: number;
+  shooting_percentage: number;
   shot_events: ShotEvent[];
+  player_tracks: ShotPlayerTrack[];
 }
 
 export function useDetectShotsMutation() {
-  return useMutation<ShotDetectionDetail, Error, DetectShotsInput>({
+  return useMutation<DetectionResult, Error, DetectShotsInput>({
     mutationFn: async ({ videoUrl }) => {
       // Otherwise, use JSON for URL input
       const response = await fetch("/api/trpc/shotDetection.detectShots", {
@@ -57,7 +52,7 @@ export function useDetectShotsMutation() {
       }
 
       const result = await response.json();
-      return result.result.data as ShotDetectionDetail;
+      return result.result.data as DetectionResult;
     },
     onSuccess: (data) => {
       console.log("Shot detection completed:", data);

@@ -1,7 +1,7 @@
 import { ShotEventComponent } from "@/components/shotDetection/shotEvents";
 import { useI18n } from "@/lib/i18n";
 import type {
-  ShotDetectionDetail,
+  DetectionResult,
   ShotEvent,
 } from "@/lib/queries/shot-detection";
 import {
@@ -27,7 +27,7 @@ import {
 import { DetectionStats } from "./shotStats";
 
 interface ShotDetectionResultProps {
-  data: ShotDetectionDetail;
+  data: DetectionResult;
   videoUrl: string;
 }
 
@@ -77,17 +77,17 @@ export function ShotDetectionResult({
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <DetectionStats
               label={t("shotDetection.totalAttempts")}
-              value={data.attempts}
+              value={data.total_attempts}
               icon={Film}
             />
             <DetectionStats
               label={t("shotDetection.successfulMakes")}
-              value={data.makes}
+              value={data.total_makes}
               icon={CheckCircle2}
             />
             <DetectionStats
               label={t("shotDetection.shootingPercentage")}
-              value={`${data.shootingPercentage}%`}
+              value={`${data.shooting_percentage}%`}
               icon={TrendingUp}
             />
           </div>
@@ -111,7 +111,7 @@ export function ShotDetectionResult({
           <div className="space-y-2">
             {data.shot_events.map((event) => (
               <ShotEventComponent
-                key={event.id}
+                key={event.frame}
                 event={event}
                 onGenerateClip={handleGenerateClip}
               />
