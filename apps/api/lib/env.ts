@@ -23,10 +23,10 @@ export const envSchema = z.object({
  *
  * @example
  * // In Bun runtime
- * const dbUrl = env.DATABASE_URL;
+ * const apiKey = env.OPENAI_API_KEY;
  *
  * // In Cloudflare Workers (must use context)
- * const dbUrl = context.env.DATABASE_URL;
+ * const apiKey = context.env.OPENAI_API_KEY;
  */
 export const env =
   typeof Bun === "undefined" ? ({} as Env) : envSchema.parse(Bun.env);
