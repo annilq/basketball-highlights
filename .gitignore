@@ -69,6 +69,10 @@ docs/.vitepress/dist
 
 **/shot_detector.egg-info
 
+# Python bytecode
+__pycache__/
+*.pyc
+
 # Standalone HTML client release artifact: intentionally versioned for distribution
 !apps/html-client/dist/
 !apps/html-client/dist/basketball-highlights.html
@@ -77,4 +81,10 @@ docs/.vitepress/dist
 apps/shot-detector/1.mp4
 apps/shot-detector/2.mp4
 apps/shot-detector/3.mp4
+apps/shot-detector/4.mp4
 apps/shot-detector/highlights/
+# Clips written by the detection service, and weights it fetches on first run
+apps/shot-detector/*_shot_*.mp4
+apps/shot-detector/yolov8n.pt
+# Videos uploaded through /api/shot-detection/upload
+apps/api/uploads/
