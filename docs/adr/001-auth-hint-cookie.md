@@ -1,8 +1,13 @@
 # ADR-001 Auth Hint Cookie For Edge Routing
 
-**Status:** Accepted
+**Status:** Superseded (marketing site and app merged into one React Worker; no edge cookie routing)
 **Date:** 2025-12-28
 **Tags:** auth, routing, edge
+
+> **Superseded:** `apps/web` was merged into `apps/app`. The single frontend
+> Worker serves both marketing pages and the SPA, and proxies `/api/*` to the
+> API Worker. Auth hint cookies are no longer set or read; the ADR is kept for
+> historical context only.
 
 ## Problem
 

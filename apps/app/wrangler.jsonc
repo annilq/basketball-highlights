@@ -2,21 +2,34 @@
   "$schema": "../../node_modules/wrangler/config-schema.json",
 
   // [METADATA]
-  // App worker accessed via service binding from web worker (no routes needed).
+  // Combined marketing + SPA frontend; /api/* is proxied to the API service binding.
   "name": "example-app",
+  "main": "./worker.ts",
   "compatibility_date": "2025-08-15",
   "compatibility_flags": [],
   "workers_dev": false,
 
   // [ASSETS]
-  // Serves bundled JavaScript, CSS, images, and other static assets.
+  // Serves the React SPA and static assets; only /api/* invokes the Worker first.
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
   },
+
+  // [SERVICE BINDINGS]
+  // NOTE: services is non-inheritable — must be specified per environment.
+  "services": [
+    { "binding": "API_SERVICE", "service": "example-api" }
+  ],
 
   // [ENV:PRODUCTION]
   // Command: bun wrangler deploy
+  // prettier-ignore
+  "routes": [
+    { "pattern": "example.com/*", "zone_name": "example.com" }
+  ],
   "vars": {
     "ENVIRONMENT": "production",
     "ALLOWED_ORIGINS": "https://example.com"
@@ -26,6 +39,9 @@
     // [ENV:DEVELOPMENT]
     // Command: bun wrangler dev
     "dev": {
+      "services": [
+        { "binding": "API_SERVICE", "service": "example-api-dev" }
+      ],
       "vars": {
         "ENVIRONMENT": "development",
         "ALLOWED_ORIGINS": "http://localhost:5173,http://127.0.0.1:5173"
@@ -35,19 +51,33 @@
     // [ENV:STAGING]
     // Command: bun wrangler deploy --env staging
     "staging": {
+      "services": [
+        { "binding": "API_SERVICE", "service": "example-api-staging" }
+      ],
       "vars": {
         "ENVIRONMENT": "staging",
         "ALLOWED_ORIGINS": "https://staging.example.com"
-      }
+      },
+      // prettier-ignore
+      "routes": [
+        { "pattern": "staging.example.com/*", "zone_name": "example.com" }
+      ]
     },
 
     // [ENV:PREVIEW]
     // Command: bun wrangler deploy --env preview
     "preview": {
+      "services": [
+        { "binding": "API_SERVICE", "service": "example-api-preview" }
+      ],
       "vars": {
         "ENVIRONMENT": "preview",
         "ALLOWED_ORIGINS": "https://preview.example.com"
-      }
+      },
+      // prettier-ignore
+      "routes": [
+        { "pattern": "preview.example.com/*", "zone_name": "example.com" }
+      ]
     }
   }
 }
