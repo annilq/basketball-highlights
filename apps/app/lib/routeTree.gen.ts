@@ -11,12 +11,7 @@
 import { Route as rootRouteImport } from './../routes/__root'
 import { Route as appRouteRouteImport } from './../routes/(app)/route'
 import { Route as IndexRouteImport } from './../routes/index'
-import { Route as appUsersRouteImport } from './../routes/(app)/users'
 import { Route as appShotDetectionRouteImport } from './../routes/(app)/shot-detection'
-import { Route as appSettingsRouteImport } from './../routes/(app)/settings'
-import { Route as appReportsRouteImport } from './../routes/(app)/reports'
-import { Route as appDashboardRouteImport } from './../routes/(app)/dashboard'
-import { Route as appAnalyticsRouteImport } from './../routes/(app)/analytics'
 
 const appRouteRoute = appRouteRouteImport.update({
   id: '/(app)',
@@ -27,95 +22,32 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const appUsersRoute = appUsersRouteImport.update({
-  id: '/users',
-  path: '/users',
-  getParentRoute: () => appRouteRoute,
-} as any)
 const appShotDetectionRoute = appShotDetectionRouteImport.update({
   id: '/shot-detection',
   path: '/shot-detection',
   getParentRoute: () => appRouteRoute,
 } as any)
-const appSettingsRoute = appSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => appRouteRoute,
-} as any)
-const appReportsRoute = appReportsRouteImport.update({
-  id: '/reports',
-  path: '/reports',
-  getParentRoute: () => appRouteRoute,
-} as any)
-const appDashboardRoute = appDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => appRouteRoute,
-} as any)
-const appAnalyticsRoute = appAnalyticsRouteImport.update({
-  id: '/analytics',
-  path: '/analytics',
-  getParentRoute: () => appRouteRoute,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/analytics': typeof appAnalyticsRoute
-  '/dashboard': typeof appDashboardRoute
-  '/reports': typeof appReportsRoute
-  '/settings': typeof appSettingsRoute
   '/shot-detection': typeof appShotDetectionRoute
-  '/users': typeof appUsersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/analytics': typeof appAnalyticsRoute
-  '/dashboard': typeof appDashboardRoute
-  '/reports': typeof appReportsRoute
-  '/settings': typeof appSettingsRoute
   '/shot-detection': typeof appShotDetectionRoute
-  '/users': typeof appUsersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/(app)': typeof appRouteRouteWithChildren
-  '/(app)/analytics': typeof appAnalyticsRoute
-  '/(app)/dashboard': typeof appDashboardRoute
-  '/(app)/reports': typeof appReportsRoute
-  '/(app)/settings': typeof appSettingsRoute
   '/(app)/shot-detection': typeof appShotDetectionRoute
-  '/(app)/users': typeof appUsersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/analytics'
-    | '/dashboard'
-    | '/reports'
-    | '/settings'
-    | '/shot-detection'
-    | '/users'
+  fullPaths: '/' | '/shot-detection'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/analytics'
-    | '/dashboard'
-    | '/reports'
-    | '/settings'
-    | '/shot-detection'
-    | '/users'
-  id:
-    | '__root__'
-    | '/'
-    | '/(app)'
-    | '/(app)/analytics'
-    | '/(app)/dashboard'
-    | '/(app)/reports'
-    | '/(app)/settings'
-    | '/(app)/shot-detection'
-    | '/(app)/users'
+  to: '/' | '/shot-detection'
+  id: '__root__' | '/' | '/(app)' | '/(app)/shot-detection'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -139,13 +71,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(app)/users': {
-      id: '/(app)/users'
-      path: '/users'
-      fullPath: '/users'
-      preLoaderRoute: typeof appUsersRouteImport
-      parentRoute: typeof appRouteRoute
-    }
     '/(app)/shot-detection': {
       id: '/(app)/shot-detection'
       path: '/shot-detection'
@@ -153,53 +78,15 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof appShotDetectionRouteImport
       parentRoute: typeof appRouteRoute
     }
-    '/(app)/settings': {
-      id: '/(app)/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof appSettingsRouteImport
-      parentRoute: typeof appRouteRoute
-    }
-    '/(app)/reports': {
-      id: '/(app)/reports'
-      path: '/reports'
-      fullPath: '/reports'
-      preLoaderRoute: typeof appReportsRouteImport
-      parentRoute: typeof appRouteRoute
-    }
-    '/(app)/dashboard': {
-      id: '/(app)/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof appDashboardRouteImport
-      parentRoute: typeof appRouteRoute
-    }
-    '/(app)/analytics': {
-      id: '/(app)/analytics'
-      path: '/analytics'
-      fullPath: '/analytics'
-      preLoaderRoute: typeof appAnalyticsRouteImport
-      parentRoute: typeof appRouteRoute
-    }
   }
 }
 
 interface appRouteRouteChildren {
-  appAnalyticsRoute: typeof appAnalyticsRoute
-  appDashboardRoute: typeof appDashboardRoute
-  appReportsRoute: typeof appReportsRoute
-  appSettingsRoute: typeof appSettingsRoute
   appShotDetectionRoute: typeof appShotDetectionRoute
-  appUsersRoute: typeof appUsersRoute
 }
 
 const appRouteRouteChildren: appRouteRouteChildren = {
-  appAnalyticsRoute: appAnalyticsRoute,
-  appDashboardRoute: appDashboardRoute,
-  appReportsRoute: appReportsRoute,
-  appSettingsRoute: appSettingsRoute,
   appShotDetectionRoute: appShotDetectionRoute,
-  appUsersRoute: appUsersRoute,
 }
 
 const appRouteRouteWithChildren = appRouteRoute._addFileChildren(

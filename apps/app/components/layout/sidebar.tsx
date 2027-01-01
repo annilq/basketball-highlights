@@ -13,7 +13,7 @@ export function Sidebar({ isOpen }: { isOpen: boolean }) {
     >
       <div className="h-full flex flex-col">
         <div className="h-14 flex items-center px-4 border-b">
-          <h2 className="font-semibold text-lg">{t("common.dashboard")}</h2>
+          <h2 className="font-semibold text-lg">{t("common.shotDetection")}</h2>
         </div>
         <SidebarNav items={sidebarItems} />
       </div>
