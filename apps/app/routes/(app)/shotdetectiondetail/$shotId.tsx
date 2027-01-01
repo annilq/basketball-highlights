@@ -87,7 +87,7 @@ function ErrorState({ error }: { error: Error }) {
         <p className="text-muted-foreground max-w-md mb-4">
           {error?.message || t("common.somethingWentWrong")}
         </p>
-        <Button onClick={() => (window.location.href = "/(app)/my-shots")}>
+        <Button onClick={() => (window.location.href = "/my-shots")}>
           {t("common.backToMyShots")}
         </Button>
       </div>
@@ -120,7 +120,7 @@ function ShotDetectionDetailPage() {
           {new Date(shotData.createdAt).toLocaleDateString()}
         </p>
       </div>
-      <ShotDetectionResult data={shotData} />
+      <ShotDetectionResult data={shotData} videoUrl={shotData.videoUrl} />
     </div>
   );
 }

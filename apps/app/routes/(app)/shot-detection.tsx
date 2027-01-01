@@ -1,3 +1,4 @@
+import { ShotDetectionResult } from "@/components/shotDetection/shotResult";
 import { useI18n } from "@/lib/i18n";
 import { useDetectShotsMutation } from "@/lib/queries/shot-detection";
 import {
@@ -10,9 +11,9 @@ import {
   Input,
   Label,
 } from "@repo/ui";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { AlertCircle, Film, TrendingUp, Upload } from "lucide-react";
-import React, { useCallback, useEffect } from "react";
+import React, { useCallback } from "react";
 import { useDropzone } from "react-dropzone";
 
 export const Route = createFileRoute("/(app)/shot-detection")({
@@ -25,7 +26,6 @@ function ShotDetectionPage() {
   const [videoUrl, setVideoUrl] = React.useState<string | undefined>();
   const videoUrlRef = React.useRef<HTMLInputElement>(null);
   const detectShotsMutation = useDetectShotsMutation();
-  const navigate = useNavigate();
 
   // Upload video to Hono API and return URL
   const uploadVideo = async (file: File): Promise<string> => {
@@ -92,16 +92,6 @@ function ShotDetectionPage() {
   const { data, status, error } = detectShotsMutation;
   const isPending = status === "pending";
   const isError = status === "error";
-
-  // Navigate to shot detail page when detection is complete
-  useEffect(() => {
-    if (data?.id) {
-      navigate({
-        to: "/shotdetectiondetail/$shotId",
-        params: { shotId: data.id },
-      });
-    }
-  }, [data, navigate]);
 
   return (
     <div className="container mx-auto py-4">
@@ -255,6 +245,8 @@ function ShotDetectionPage() {
           )}
         </CardContent>
       </Card>
+
+      {data && <ShotDetectionResult data={data} videoUrl={videoUrl ?? ""} />}
     </div>
   );
 }
