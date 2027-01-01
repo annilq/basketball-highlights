@@ -12,7 +12,6 @@
 | 投篮检测与命中率统计 | 已实现，结果直接返回前端 | `apps/api/routers/shotDetection.ts`、`apps/shot-detector/fixed_hoop.py` |
 | 单球片段与集锦生成 | 后端已实现，前端只触发并打印返回路径 | `apps/shot-detector/app.py`、`apps/app/lib/queries/shot-detection.ts` |
 | 单文件离线 HTML 客户端 | 已实现，浏览器内选视频、识别并导出片段与集锦 | `apps/html-client/` |
-| 仪表盘、分析、用户、报告、设置 | 模板占位，数据写死或 TODO | `apps/app/routes/(app)/` |
 
 ## 实现结构
 
@@ -94,4 +93,3 @@ open apps/html-client/dist/basketball-highlights.html
 - 片段与集锦生成没有播放或下载入口，结果路径只打印到控制台。
 - 检测结果不持久化。客户关掉页面后想再导出，只能重新解析一遍。
 - 上传写本地磁盘，无法直接在 Cloudflare Workers 上运行。
-- `apps/app` 里还有仪表盘、分析、用户、报告、设置五个占位页，数据写死，从侧边栏能进入。
