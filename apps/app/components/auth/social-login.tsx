@@ -24,7 +24,7 @@ export function SocialLogin({ onError, isDisabled }: SocialLoginProps) {
       queryClient.removeQueries({ queryKey: sessionQueryKey });
 
       // Use sanitized returnTo or root as default
-      const destination = returnTo || "/";
+      const destination = returnTo || "/shot-detection";
 
       // Initiate Google OAuth flow
       await auth.signIn.social({

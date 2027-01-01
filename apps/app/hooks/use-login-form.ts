@@ -34,7 +34,7 @@ export function useLoginForm({
     if (onSuccess) {
       onSuccess();
     } else {
-      navigate({ to: "/" });
+      navigate({ to: "/shot-detection" });
     }
   };
 

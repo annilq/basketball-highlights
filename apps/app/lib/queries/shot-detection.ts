@@ -4,7 +4,7 @@
  * Handles basketball video shot detection, caching, and error management.
  */
 
-import { useMutation, useQuery, type QueryClient } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 
 export const shotDetectionQueryKey = ["shotDetection"] as const;
 
@@ -14,17 +14,12 @@ export interface DetectShotsInput {
 }
 
 export interface ShotEvent {
+  id: string;
   frame: number;
   is_make: boolean;
   attempts: number;
   makes: number;
-}
-
-export interface ShotDetectionResult {
-  total_attempts: number;
-  total_makes: number;
-  shooting_percentage: number;
-  shot_events: ShotEvent[];
+  playerTrackId: string | null;
 }
 
 export interface ShotDetectionRecord {
@@ -38,11 +33,14 @@ export interface ShotDetectionRecord {
   shootingPercentage: string;
   createdAt: Date;
   updatedAt: Date;
+}
+
+export interface ShotDetectionDetail extends ShotDetectionRecord {
   shot_events: ShotEvent[];
 }
 
 export function useDetectShotsMutation() {
-  return useMutation<ShotDetectionRecord, Error, DetectShotsInput>({
+  return useMutation<ShotDetectionDetail, Error, DetectShotsInput>({
     mutationFn: async ({ videoUrl }) => {
       // Otherwise, use JSON for URL input
       const response = await fetch("/api/trpc/shotDetection.detectShots", {
@@ -59,7 +57,7 @@ export function useDetectShotsMutation() {
       }
 
       const result = await response.json();
-      return result.result.data as ShotDetectionRecord;
+      return result.result.data as ShotDetectionDetail;
     },
     onSuccess: (data) => {
       console.log("Shot detection completed:", data);
@@ -157,63 +155,5 @@ export function useGenerateHighlightsMutation() {
     onError: (error) => {
       console.error("Failed to generate highlights:", error);
     },
-  });
-}
-
-export function useMyShotsQuery() {
-  return useQuery<ShotDetectionRecord[], Error>({
-    queryKey: [...shotDetectionQueryKey, "myShots"],
-    queryFn: async () => {
-      const response = await fetch("/api/trpc/shotDetection.myShots", {
-        method: "GET",
-      });
-
-      if (!response.ok) {
-        const error = await response.text();
-        throw new Error(error || "Failed to fetch my shots");
-      }
-
-      const result = await response.json();
-      return result.result.data as ShotDetectionRecord[];
-    },
-  });
-}
-
-export function useGetShotQuery(shotId: string | undefined) {
-  return useQuery<ShotDetectionRecord & { shot_events: ShotEvent[] }, Error>({
-    queryKey: [...shotDetectionQueryKey, "getShot", shotId],
-    queryFn: async () => {
-      if (!shotId) {
-        throw new Error("Shot ID is required");
-      }
-
-      // For GET requests, tRPC expects input as a JSON string in the "input" query parameter
-      const input = JSON.stringify({ id: shotId });
-      const response = await fetch(
-        `/api/trpc/shotDetection.getShot?input=${encodeURIComponent(input)}`,
-        {
-          method: "GET",
-        },
-      );
-
-      if (!response.ok) {
-        const error = await response.text();
-        throw new Error(error || "Failed to fetch shot details");
-      }
-
-      const result = await response.json();
-      return result.result.data as ShotDetectionRecord & {
-        shot_events: ShotEvent[];
-      };
-    },
-    enabled: !!shotId,
-  });
-}
-
-export async function invalidateShotDetection(
-  queryClient: QueryClient,
-): Promise<void> {
-  return queryClient.invalidateQueries({
-    queryKey: [shotDetectionQueryKey],
   });
 }

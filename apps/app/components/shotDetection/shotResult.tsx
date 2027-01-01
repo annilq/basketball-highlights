@@ -5,10 +5,8 @@ import type {
   ShotEvent,
 } from "@/lib/queries/shot-detection";
 import {
-  useAssignShotEventPlayerMutation,
   useGenerateHighlightsMutation,
   useGenerateShotClipMutation,
-  useUpdateShotPlayerTrackMutation,
 } from "@/lib/queries/shot-detection";
 import {
   Button,
@@ -17,7 +15,6 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-  Input,
   Separator,
 } from "@repo/ui";
 import {
@@ -42,82 +39,6 @@ export function ShotDetectionResult({
 
   const generateHighlightsMutation = useGenerateHighlightsMutation();
   const generateShotClipMutation = useGenerateShotClipMutation();
-  const assignShotEventPlayerMutation = useAssignShotEventPlayerMutation();
-  const updateShotPlayerTrackMutation = useUpdateShotPlayerTrackMutation();
-  const playerGoals = new Map(
-    data.player_tracks.map((track) => [
-      track.id,
-      data.shot_events.filter(
-        (event) => event.is_make && event.playerTrackId === track.id,
-      ).length,
-    ]),
-  );
-
-  const handleAssignPlayerTrack = (
-    event: ShotEvent,
-    playerTrackId: string | null,
-  ) => {
-    assignShotEventPlayerMutation.mutate({
-      shotId: data.id,
-      shotEventId: event.id,
-      playerTrackId,
-    });
-  };
-
-  const handleUpdatePlayerTrack = (
-    playerTrackId: string,
-    field: "displayName" | "jerseyNumber",
-    value: string,
-  ) => {
-    const track = data.player_tracks.find((item) => item.id === playerTrackId);
-    if (!track || track[field] === (value || null)) {
-      return;
-    }
-
-    updateShotPlayerTrackMutation.mutate({
-      shotId: data.id,
-      playerTrackId,
-      displayName: field === "displayName" ? value || null : track.displayName,
-      jerseyNumber:
-        field === "jerseyNumber" ? value || null : track.jerseyNumber,
-    });
-  };
-
-  const handleExportPlayerStats = () => {
-    const unassignedMadeShots = data.shot_events.filter(
-      (event) => event.is_make && event.playerTrackId === null,
-    ).length;
-    const rows = [
-      [
-        t("shotDetection.playerId"),
-        t("shotDetection.displayName"),
-        t("shotDetection.jerseyNumber"),
-        t("shotDetection.playerGoals"),
-      ],
-      ...data.player_tracks.map((track) => [
-        track.label,
-        track.displayName ?? "",
-        track.jerseyNumber ?? "",
-        String(playerGoals.get(track.id) ?? 0),
-      ]),
-      ...(unassignedMadeShots > 0
-        ? [[t("shotDetection.unassigned"), "", "", String(unassignedMadeShots)]]
-        : []),
-    ];
-    const csv = rows
-      .map((row) =>
-        row.map((value) => `"${value.replaceAll('"', '""')}"`).join(","),
-      )
-      .join("\r\n");
-    const url = URL.createObjectURL(
-      new Blob([`\uFEFF${csv}`], { type: "text/csv;charset=utf-8" }),
-    );
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `shot-player-stats-${data.id}.csv`;
-    link.click();
-    URL.revokeObjectURL(url);
-  };
 
   const handleGenerateClip = async (event: ShotEvent) => {
     if (!videoUrl) {
@@ -192,8 +113,6 @@ export function ShotDetectionResult({
               <ShotEventComponent
                 key={event.id}
                 event={event}
-                playerTracks={data.player_tracks}
-                onAssignPlayerTrack={handleAssignPlayerTrack}
                 onGenerateClip={handleGenerateClip}
               />
             ))}
@@ -211,68 +130,6 @@ export function ShotDetectionResult({
           )}
         </CardContent>
       </Card>
-      {data.player_tracks.length > 0 && (
-        <Card className="mt-6">
-          <CardHeader className="flex flex-row items-start justify-between gap-4">
-            <div>
-              <CardTitle>{t("shotDetection.playerTracks")}</CardTitle>
-              <CardDescription>
-                {t("shotDetection.playerTracksDescription")}
-              </CardDescription>
-            </div>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={handleExportPlayerStats}
-            >
-              <Download className="mr-1 h-3 w-3" />
-              {t("shotDetection.exportPlayerStats")}
-            </Button>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {data.player_tracks.map((track) => (
-              <div
-                key={track.id}
-                className="grid grid-cols-1 gap-3 rounded-md bg-muted p-3 md:grid-cols-[auto_1fr_1fr_auto] md:items-center"
-              >
-                <div className="font-medium">
-                  {t("shotDetection.playerTrackLabel", {
-                    label: track.label,
-                  })}
-                  <p className="text-sm text-muted-foreground">
-                    {t("shotDetection.playerGoals")}:{" "}
-                    {playerGoals.get(track.id)}
-                  </p>
-                </div>
-                <Input
-                  aria-label={`${t("shotDetection.displayName")} ${track.label}`}
-                  placeholder={t("shotDetection.displayName")}
-                  defaultValue={track.displayName ?? ""}
-                  onBlur={(event) =>
-                    handleUpdatePlayerTrack(
-                      track.id,
-                      "displayName",
-                      event.currentTarget.value.trim(),
-                    )
-                  }
-                />
-                <Input
-                  aria-label={`${t("shotDetection.jerseyNumber")} ${track.label}`}
-                  placeholder={t("shotDetection.jerseyNumber")}
-                  defaultValue={track.jerseyNumber ?? ""}
-                  onBlur={(event) =>
-                    handleUpdatePlayerTrack(
-                      track.id,
-                      "jerseyNumber",
-                      event.currentTarget.value.trim(),
-                    )
-                  }
-                />
-              </div>
-            ))}
-          </CardContent>
-        </Card>
-      )}
     </>
   );
 }

@@ -11,7 +11,7 @@ interface ShotEventProps {
 export function ShotEventComponent({ event, onGenerateClip }: ShotEventProps) {
   const { t } = useI18n();
   return (
-    <div className="flex items-center justify-between rounded-md bg-muted p-3">
+    <div className="flex flex-col gap-3 rounded-md bg-muted p-3 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <p className="font-medium">
           {t("shotDetection.shot")} {event.attempts}

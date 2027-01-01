@@ -32,7 +32,7 @@ export const Route = createFileRoute("/(auth)/login")({
 
       // Redirect authenticated users to their destination
       if (session?.user && session?.session) {
-        throw redirect({ to: search.returnTo ?? "/" });
+        throw redirect({ to: search.returnTo ?? "/shot-detection" });
       }
     } catch (error) {
       // Re-throw redirects, show login form for fetch errors
@@ -50,7 +50,7 @@ function LoginPage() {
   async function handleSuccess() {
     await invalidateSession(queryClient);
     await router.invalidate();
-    await router.navigate({ to: search.returnTo ?? "/" });
+    await router.navigate({ to: search.returnTo ?? "/shot-detection" });
   }
 
   return (
