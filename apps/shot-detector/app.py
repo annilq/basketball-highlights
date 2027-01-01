@@ -31,7 +31,10 @@ class GenerateHighlightsRequest(BaseModel):
 
 @lru_cache(maxsize=1)
 def get_detector() -> ShotDetectorAPI:
-    return ShotDetectorAPI(os.environ.get("MODEL_PATH", "best.pt"))
+    return ShotDetectorAPI(
+        os.environ.get("MODEL_PATH", "best.pt"),
+        os.environ.get("PLAYER_MODEL_PATH", "yolov8n.pt"),
+    )
 
 
 @app.post("/detect-shots")

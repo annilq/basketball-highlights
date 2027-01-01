@@ -18,6 +18,7 @@ from fixed_hoop import (
     tile_bounds,
     Stabilizer,
 )
+from hoop_selection import select_hoop_track
 from shot_detector_api import ShotDetectorAPI
 from utils import score
 
@@ -162,7 +163,7 @@ class VideoRegression(unittest.TestCase):
         missed = [1004, 9368, 9847]
         expected = sorted([(f, True) for f in made] + [(f, False) for f in missed])
         here = Path(__file__).resolve().parent
-        detector = ShotDetectorAPI(str(here / "best.pt"))
+        detector = ShotDetectorAPI(str(here / "best.pt"), player_model_path=None)
         result = detector.detect_shots(str(here / "shot.mp4"))
         self.assertEqual(result["total_attempts"], len(expected))
         self.assertEqual(result["total_makes"], len(made))
@@ -221,12 +222,12 @@ class StabilizerTests(unittest.TestCase):
         self.assertGreaterEqual(recovered, 0.45)
         self.assertEqual((align.x, align.y), (252, 160))
 
-    def test_crop_out_of_bounds_returns_none(self):
+    def test_edge_hoop_still_yields_a_tile(self):
         hoop = (100, 60, 28)
         frame = _patch_frame(hoop, seed=3)
         align = Stabilizer(frame, hoop)
         tile, _ = align.crop(frame)
-        self.assertIsNone(tile)
+        self.assertEqual(tile.shape, (140, 144, 3))
 
 
 class _Boxes:
@@ -239,20 +240,47 @@ class _Result:
         self.boxes = _Boxes(boxes)
 
 
+def _box(hoop, confidence, kind=1):
+    """Build a model box whose rim line sits at the hoop's y."""
+    x, y, span = hoop
+    height = span * 0.8
+    y1 = y - 0.12 * height
+    return [x - span / 2, y1, x + span / 2, y1 + height, confidence, kind]
+
+
 class StubModel:
-    """Emit a fixed hoop in tile coordinates for locate()'s 160x160 centre crop."""
+    """Emit one hoop at fixed absolute coordinates, whatever the frame."""
 
     def __init__(self, hoop=None):
         self.hoop = hoop
 
-    def __call__(self, tile, device=None, conf=None, verbose=None):
+    def __call__(self, frame, device=None, conf=None, imgsz=None, classes=None, verbose=None):
         if self.hoop is None:
             return [_Result([])]
-        x, y, span = self.hoop
-        height = span * 0.8
-        x1, x2 = x - span / 2 - 160, x + span / 2 - 160
-        y1 = y - 20 - 0.12 * height
-        boxes = [[x1, y1, x2, y1 + height, 0.5, 1]] * 4
+        return [_Result([_box(self.hoop, 0.5)] * 4)]
+
+
+class TwoHoopModel:
+    """An empty rim on the left and a rim the ball keeps reaching on the right."""
+
+    def __init__(self, left, right, ball):
+        self.left = left
+        self.right = right
+        self.ball = ball
+
+    def __call__(self, frame, device=None, conf=None, imgsz=None, classes=None, verbose=None):
+        boxes = [
+            _box(self.left, 0.5),
+            _box(self.right, 0.5),
+            [
+                self.ball[0] - 8,
+                self.ball[1] - 8,
+                self.ball[0] + 8,
+                self.ball[1] + 8,
+                0.4,
+                0,
+            ],
+        ]
         return [_Result(boxes)]
 
 
@@ -262,6 +290,7 @@ class FakeCapture:
         self.fps = fps
         self.frame_count = len(frames) if frame_count is None else frame_count
         self.pos = 0
+        self.grabbed = None
 
     def isOpened(self):
         return True
@@ -291,21 +320,39 @@ class FakeCapture:
     def grab(self):
         if self.pos >= len(self.frames):
             return False
+        self.grabbed = self.frames[self.pos]
         self.pos += 1
         return True
+
+    def retrieve(self):
+        return self.grabbed is not None, self.grabbed
 
     def release(self):
         pass
 
 
 def _noise_frames(n, seed=0):
-    rng = np.random.default_rng(seed)
-    return [rng.integers(40, 60, (360, 480, 3), dtype=np.uint8) for _ in range(n)]
+    # Flat frames keep the camera-motion estimate at zero for contract tests.
+    return [np.full((360, 480, 3), 50, dtype=np.uint8) for _ in range(n)]
+
+
+class HoopSelectionTests(unittest.TestCase):
+    def test_picks_the_rim_receiving_the_ball(self):
+        cap = FakeCapture(_noise_frames(120))
+        model = TwoHoopModel((120, 200, 16), (360, 200, 16), (360, 120))
+        selection = select_hoop_track(cap, model, "cpu")
+        self.assertIsNotNone(selection.track)
+        self.assertEqual(selection.track.at(0), (360, 200, 16))
+
+    def test_reports_no_hoop_when_nothing_is_detected(self):
+        cap = FakeCapture(_noise_frames(120))
+        selection = select_hoop_track(cap, StubModel(None), "cpu")
+        self.assertIsNone(selection.track)
 
 
 class TypedErrorTests(unittest.TestCase):
     def test_locate_hoop_returns_init_and_rewinds(self):
-        cap = FakeCapture(_noise_frames(40))
+        cap = FakeCapture(_noise_frames(120))
         init = _locate_hoop(cap, StubModel((240, 180, 16)), "cpu")
         self.assertEqual(init.hoop, (240, 180, 16))
         self.assertEqual(init.reference.shape, (140, 144, 3))
