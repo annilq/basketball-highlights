@@ -78,7 +78,7 @@ HTML 产物已经通过 `.gitignore` 例外纳入版本控制，发布时把源�
 
 ```bash
 git status
-git add apps/html-client docs/specs/standalone-html-client.md openspec/changes/add-standalone-html-client README.md .gitignore
+git add apps/html-client docs/specs/standalone-html-client.md README.md .gitignore
 git add apps/html-client/dist/basketball-highlights.html
 git commit -m "release(html-client): publish single-file offline client"
 git push origin html-client
